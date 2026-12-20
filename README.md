@@ -19,7 +19,7 @@ Proyecto para simular células vivas: cómo se alimentan, qué residuos generan,
 python scripts/exportarTeoria.py
 ```
 
-Genera `export/teoria.pdf` (24 páginas A4, portada propia con título/fecha/modelos de IA usados, índice, 12 diagramas y saltos por documento). Requisitos: `pandoc` (vale `pip install pypandoc-binary`) y un motor LaTeX (`xelatex`, `lualatex`, `pdflatex` o `tectonic`); sin motor LaTeX el script genera HTML en su lugar. Otras opciones: `--html`, `--salida archivo.pdf`, `--titulos a.md b.md`, `--sin-indice`, `--titulo "…"`, `--ayuda`. La carpeta `export/` está en `.gitignore` por ser un artefacto generado.
+Genera `export/teoria.pdf` (25 páginas A4: portada propia con título/fecha/modelos de IA usados, índice en página propia, cada capítulo empieza en página nueva y las 12 figuras numeradas). Requisitos: `pandoc` (vale `pip install pypandoc-binary`) y un motor LaTeX (`xelatex`, `lualatex`, `pdflatex` o `tectonic`); sin motor LaTeX el script genera HTML en su lugar. Otras opciones: `--html`, `--salida archivo.pdf`, `--titulos a.md b.md`, `--sin-indice`, `--titulo "…"`, `--ayuda`. La carpeta `export/` está en `.gitignore` por ser un artefacto generado.
 
 ## Diagramas de la teoría
 
