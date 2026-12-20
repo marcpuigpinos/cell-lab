@@ -212,7 +212,7 @@ def fig_04():
     _flecha(ax, (53, 72), (58, 62), color=C_PELIGRO, lw=2.0)
     _flecha(ax, (83, 72), (72, 62), color=C_PELIGRO, lw=2.0)
     _flecha(ax, (68, 40), (68, 30), color=C_ACENTO, lw=2.2)
-    _rotulo(ax, 70.5, 33, "crecer  (B aumenta)", fs=9, color=C_ACENTO, ha="left")
+    _rotulo(ax, 69.2, 33, "crecer  (B aumenta)", fs=9, color=C_ACENTO)
 
     _caja(ax, 4, 20, 26, 16, "RESIDUO  W\nCO₂ proporcional\nal metabolismo",
           fc="#FEE2E2", ec=C_PELIGRO, fs=9)
@@ -239,13 +239,13 @@ def fig_04b():
     _caja(ax, 74, 62, 24, 15, "Cadena respiratoria\n≈ 26–28 ATP", fc="#FEF3C7",
           ec=C_ALERTA, fs=9.5, peso="bold")
 
-    _flecha(ax, (16.5, 69.5), (26.5, 69.5), color=C_ACENTO2, lw=2.2)
+    _flecha(ax, (17, 69.5), (26, 69.5), color=C_ACENTO2, lw=2.2)
     _rotulo(ax, 21.5, 74.5, "glucólisis", fs=8.5)
-    _rotulo(ax, 21.5, 64, "ATP neto: +2", fs=7.5, color=C_ACENTO2)
-    _flecha(ax, (39, 69.5), (48, 69.5), color=C_ACENTO, lw=2.2)
-    _rotulo(ax, 43.5, 74.5, "con O₂", fs=8.5)
-    _flecha(ax, (65, 69.5), (74, 69.5), color=C_ALERTA, lw=2.2)
-    _rotulo(ax, 69.5, 74.5, "electrones", fs=8.5)
+    _rotulo(ax, 21.5, 65, "ATP neto: +2", fs=7.5, color=C_ACENTO2)
+    _flecha(ax, (39.5, 69.5), (47.5, 69.5), color=C_ACENTO, lw=2.2)
+    _rotulo(ax, 43.5, 74, "con O₂", fs=8.5)
+    _flecha(ax, (65.5, 69.5), (73.5, 69.5), color=C_ALERTA, lw=2.2)
+    _rotulo(ax, 69.5, 74, "electrones", fs=8.5)
 
     _caja(ax, 3, 20, 25, 17, "Lactato\n(sin O₂: solo 2 ATP,\npero rápido)",
           fc="#FEF3C7", ec=C_ALERTA, fs=8.5)
@@ -314,7 +314,7 @@ def fig_06():
         ax.add_patch(Wedge((0, 0), r_ext, a0, a1, width=r_ext - r_int,
                            facecolor=col, edgecolor="white", linewidth=2, alpha=0.92))
         amed = np.deg2rad((a0 + a1) / 2)
-        rm = (r_ext + r_int) / 2
+        rm = (r_ext + r_int) / 2 + 0.04  # sesgo radial: equilibra etiquetas de 1 vs 2 lineas
         ax.text(rm * np.cos(amed), rm * np.sin(amed), nom, ha="center", va="center",
                 fontsize=10, fontweight="bold", color="white")
 
@@ -727,7 +727,7 @@ def fig_m04():
     for s in ax.spines.values():
         s.set_color(C_SUAVE)
         s.set_linewidth(0.8)
-    ax.text(fx, fy + 4, "foco de\nrecurso S", ha="center", va="bottom",
+    ax.text(fx, fy + 6.5, "foco de\nrecurso S", ha="center", va="bottom",
             fontsize=8.5, color=C_ACENTO2, fontweight="bold", zorder=5)
 
     # células (radios distintos, colores por perfil)
@@ -748,10 +748,10 @@ def fig_m04():
                   ((56, 50), (48, 47)),     # -> epitelial
                   ((74, 42), (71, 40.5)),   # -> muscular
                   ((72, 58), (78.5, 57))]   # -> glándula
-    flechas_out = [((17, 52), (13, 45)),    # genérica -> residuo
-                   ((37, 38), (32, 31)),    # epitelial -> residuo
-                   ((61, 30), (55, 22)),    # muscular -> residuo
-                   ((89, 52), (93, 45))]    # glándula -> residuo
+    flechas_out = [((17.5, 54), (12.5, 47)),   # genérica -> residuo
+                   ((37, 38), (32, 31)),        # epitelial -> residuo
+                   ((61, 30), (54, 27)),        # muscular -> residuo
+                   ((89, 52), (93, 45))]        # glándula -> residuo
     for (x0, y0), (x1, y1) in flechas_in:
         ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
                     arrowprops=dict(arrowstyle="->", color=C_ACENTO, lw=1.3,
@@ -786,11 +786,12 @@ def fig_m04():
                                   label="residuo difunde hacia fuera"))
     lg = ax.legend(handles=handles, loc="upper left", fontsize=7.5, frameon=True,
                    facecolor="white", edgecolor=C_SUAVE, framealpha=0.95,
-                   bbox_to_anchor=(-0.01, 0.23), title="perfiles celulares",
+                   bbox_to_anchor=(-0.005, 0.225), title="perfiles celulares",
                    title_fontsize=8)
     lg.get_frame().set_linewidth(0.8)
     cb = fig.colorbar(grad, ax=ax, fraction=0.04, pad=0.02,
                       ticks=[0.0, 0.25, 0.5, 0.75, 1.0])
+    cb.ax.set_ylim(-0.03, 1.06)  # margen: que no se recorten las marcas 0.00 y 1.00
     cb.set_label("recurso S", fontsize=9)
     cb.ax.tick_params(labelsize=8)
     return fig
