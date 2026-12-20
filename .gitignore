@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Entornos / datos generados
+out/
+data/raw/
+*.egg-info/
+
+# SO / editores
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

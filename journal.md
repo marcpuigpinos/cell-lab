@@ -1,0 +1,57 @@
+# Journal — Simulador de procesos celulares
+
+> Propósito: registrar el contexto, las decisiones y el estado del proyecto para retomar el trabajo en cualquier chat nuevo. Leer este archivo primero. Las decisiones sustituidas se borran y se reemplazan por las nuevas.
+
+**Última actualización:** 2026-12-20
+
+---
+
+## Proyecto
+
+Software para simular procesos celulares: cómo se alimentan, qué residuos dejan, cómo se reproducen y con qué probabilidad mutan. Punto de partida: una **célula genérica** cuya única función es "vivir"; más adelante se especializará para distintos tipos celulares del cuerpo.
+
+Perfil del usuario: sin formación en biología ni medicina → cada fase debe incluir la base teórica correspondiente con lecturas enlazadas.
+
+## Decisiones tomadas (vigentes)
+
+| # | Decisión | Motivo |
+|---|---|---|
+| D1 | Abordaje **de lo simple a lo complejo**, en 5 fases (0–4), validando cada fase antes de avanzar | Evita modelos gigantes ininterpretables (arXiv:2608.06998) |
+| D2 | Fase 1 = modelo EDO de **una sola célula** (energía E, recurso S, residuo W) con cinética de Monod | Núcleo mínimo viable antes de poblaciones |
+| D3 | Mutación = perturbación gaussiana $\theta' = \theta + \varepsilon$, $\varepsilon \sim \mathcal{N}(0,\sigma^2)$ con probabilidad $p_m$ por división | Mecánica estándar de evolución artificial |
+| D4 | Lenguaje: **Python** (numpy/matplotlib; scipy para EDOs; visualización posterior con Pygame/Plotly) | Ecosistema científico; CompuCell3D también se scripta en Python |
+| D5 | Especialización celular (Fase 4) = perfiles de parámetros con trade-offs, no código distinto por tipo | Mantiene un motor único; tipar = restringir espacio de parámetros |
+| D6 | Si se quiere realismo de tejidos en Fase 4, evaluar **CompuCell3D** (Cellular Potts) antes de implementar la física propia | Framework open-source pensado para no expertos |
+| D7 | Plan documentado en [plan.md](plan.md); este journal es la fuente de contexto para chats nuevos | |
+| D8 | Teoría separada en `teoria/biologia/` (biología pura) y `teoria/modelizacion/` (matemáticas), con síntesis/especificación en `teoria/biologia/09` | Pedida por el usuario para aprender paso a paso |
+| D9 | Decisiones biológico-teóricas: **T1** célula eucariota simplificada; **T2** el "genoma" = vector de parámetros θ (sin simular bases ni proteínas) | Detalle en doc 09 |
+
+## Referencias clave
+
+- Paper que respalda el enfoque mínimo: [Simulating is not always understanding (arXiv:2608.06998)](https://arxiv.org/abs/2608.06998)
+- Estado del arte (difusión HPC-multicelular): [arXiv:2602.05017](https://arxiv.org/abs/2602.05017)
+- Biología de la célula: Alberts *Molecular Biology of the Cell* (NCBI Bookshelf), OpenStax Biology 2e (gratuito, en español)
+- Modelos: Monod equation, growth logístico, quimiosostat, Cellular Potts (Glazier & Graner 1993)
+- Herramientas: [CompuCell3D](https://compucell3d.org/), NetLogo Models Library, proyecto E-Cell, CellML/BioModels
+
+## Resumen de fases (detalle completo en plan.md)
+
+- **Fase 0** — Teoría + especificación funcional de la célula genérica (estado, entradas, salidas, transiciones, muerte). Entregable: tabla de especificación.
+- **Fase 1** — EDO de una célula (Monod + balance energético + residuo). Validaciones: crecimiento exponencial con recurso ilimitado; muerte por hambre; muerte por toxicidad.
+- **Fase 2** — Población N células + recurso compartido + residuo global (quimiosostat/ABM). Fenómenos esperados: auge-caída.
+- **Fase 3** — División binaria real + mutación ($p_m$, $\sigma$). Experimento: mutación vs. adaptabilidad.
+- **Fase 4** — Espacio 2D con difusión + tipos celulares como perfiles de parámetros.
+
+## Estado actual y siguiente paso
+
+- [x] Plan completo escrito en `plan.md`
+- [x] **Fase 0 completada** — especificación funcional de la célula genérica en `teoria/biologia/09-celula-generic.md` (documentos 01–09 + introducción a modelización)
+- [x] Repo git inicializado en la raíz (con `README.md` y `.gitignore`). Falta crear el remote en GitHub y hacer `git push`.
+- [ ] **Siguiente paso: arrancar la Fase 1** — diseñar y codificar el modelo EDO de una célula en Python (numpy + matplotlib), con los 3 casos de validación.
+
+## Historial de conversaciones
+
+- **2026-12-20 (chat 1):** introducción teórica de la célula genérica, base matemática inicial (Monod, logística, mutación gaussiana), búsqueda de papers/resources. Se creó `plan.md` con las 5 fases completas y decisiones técnicas. Se creó este journal.
+- **2026-12-20 (chat 2):** creada la carpeta `teoria/` con documentación teórica completa: bloque **biología** (9 documentos: célula, orgánulos, membrana/transporte, metabolismo/ATP, ADN, ciclo celular, homeostasis/muerte, mutación, y 09 = síntesis/especificación de la célula genérica) y bloque **modelización** (00 = introducción al ciclo de modelización). Decisiones T1 (eucariota simplificada) y T2 (parámetros θ como genotipo, sin bases simuladas) registradas en el doc 09. El doc 09 contiene la especificación formal (pseudo-código por paso) = entregable de la Fase 0.
+- **2026-12-20 (chat 4):** auditoría del repo (journal + plan + teoría + enlaces externos). Corregido: **faltaba la ecuación de consumo de recurso $dS/dt$ en la Fase 1**, que dejaba el sistema de EDOs sin cerrar (añadida, y $dW/dt$ reescrita en términos del flujo metabólico); notación unificada ($Y_{E/S}$, $Y_{W/S}$, $Y_{B/S}$, $V_{max}$ vs $\mu_{max}$, $K_{car}$ vs $K_s$); diagrama de estados del doc 09 redibujado (las flechas HAMBRE/MUERE estaban invertidas); doc 04 usa $m\cdot B$ (antes $m\cdot E$); enlaces de OpenStax rotos (el host `bio.stanford.edu` no existe) sustituidos por la portada del libro; citas de capítulos de Alberts rebajadas a títulos + edición (los números no eran consistentes entre docs); erratas varias. Añadida **tabla de parámetros** de Fase 1 (significado, default, rango, fuente) en `plan.md`, exigida por el doc 00 de modelización. Verificados los dos papers de arXiv (2608.06998 y 2602.05017). Iniciado el repo git.
+- **2026-12-20 (chat 3):** revisión completa de todo el contenido (journal, plan y teoría) y correcciones: notación matemática en `plan.md` (residuo $dW/dt$ con signo correcto; logística de Fase 2 con término $1-N/K$ en vez del término colgando $\tfrac{1}{K}$); coherencia del rendimiento ATP en doc 04 (diagrama ~26–28 ATP de la cadena + 2 netos de glucólisis ≈ 30–32 totales; eficiencia ~30–35%); corrección biológica en doc 03 (la eliminación de CO₂ es difusión pasiva, no transporte activo; solo la absorción/endocitosis cuesta ATP); tasa de mutación en doc 08 (error bruto ~10⁻⁵ antes de proofreading/reparación → ~10⁻⁹–10⁻¹⁰ final); pseudo-código del doc 09: límite de absorción contra el recurso S disponible (antes contra E), notación unificada $W_{toxic}$, nota sobre mantenimiento $m·B$ vs $m·E$ de Fase 1; erratas y frases corruptas en varios docs; referencia del paper de arXiv:2608.06998 verificada (Gelens, Fábregas-Tejeda, Ramsey, Wenmackers & Smeets).
