@@ -43,6 +43,8 @@ célula → tejido → órgano → sistema → organismo
 
 Nos centramos en el nivel **célula** (nuestra unidad de simulación). La Fase 4 del plan introduce tejidos: grupos de células que comparten medio.
 
+![Niveles de organización biológica: la célula es la unidad de simulación del proyecto](../imagenes/01-niveles-organizacion.png)
+
 ## ¿Qué hace que algo esté "vivo"?
 
 Las funciones vitales que toda célula realiza y que nuestro modelo debe cubrir:

@@ -1,6 +1,8 @@
--- Ajusta el tamano de letra de cada bloque de codigo para que quepa en la pagina.
--- Los diagramas ASCII y el seudocodigo no pueden partirse: si la linea mas ancha no
--- cabe, se reduce la fuente de ese bloque en lugar de invadir el margen.
+-- Filtro de pandoc para el export de teoria:
+-- 1. Ajusta el tamano de letra de cada bloque de codigo para que quepa en la pagina.
+--    Los diagramas ASCII y el seudocodigo no pueden partirse: si la linea mas ancha no
+--    cabe, se reduce la fuente de ese bloque en lugar de invadir el margen.
+-- 2. Limita el ancho de las imagenes al area de texto (solo LaTeX).
 --
 -- ANCHO_TXT debe coincidir con el area de texto de front_matter() en exportarTeoria.py:
 -- A4 (210mm) con 22mm de margen por lado = 166mm = 470pt.
@@ -27,4 +29,13 @@ function CodeBlock(bloque)
     "{\\fontsize{" .. string.format("%.1f", tam) .. "}{" ..
       string.format("%.1f", tam + 1.6) .. "}\\selectfont\n\\begin{verbatim}\n" ..
       bloque.text:gsub("^\n", ""):gsub("\n*$", "") .. "\n\\end{verbatim}\n}")
+end
+
+-- Los md guardan las imagenes sin atributo de ancho (para que se vean bien tambien en
+-- GitHub). Solo para el PDF se limita el ancho; keepaspectratio evita distorsiones.
+function Image(el)
+  if FORMAT:match("latex") and el.attributes.width == nil then
+    el.attributes.width = "90%"
+  end
+  return el
 end

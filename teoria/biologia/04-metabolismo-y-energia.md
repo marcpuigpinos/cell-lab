@@ -51,6 +51,8 @@ No toda la energía producida va a crecer:
 
 Este reparto (ingreso − mantenimiento − crecimiento + reserva) es exactamente el esqueleto matemático de la Fase 1.
 
+![Balance energético de la célula: ingresos, gastos y destino del excedente](../imagenes/04-balance-energetico.png)
+
 ## Eficiencia: un número importante
 
 La conversión de energía química de la glucosa en ATP tiene una eficiencia de ~30–35% (≈30–32 ATP × 30,5 kJ/mol, frente a los ~2.870 kJ/mol que liberan 6 CO₂ + 6 H₂O desde la glucosa): el resto se pierde como **calor**. Para el modelo: no todo el nutriente absorbido se vuelve biomasa; hay un **rendimiento** $Y < 1$ y una fracción desechada (calor + CO₂).

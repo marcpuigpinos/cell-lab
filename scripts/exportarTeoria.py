@@ -41,6 +41,7 @@ TITULO = ""
 SUBTITULO = ""
 
 RE_LI = re.compile(r"\[([^\]]+)\]\(([^)\s]*\.md)(#[^)]*)?\)")
+RE_IMG = re.compile(r"(!\[[^\]]*\]\()([^)\s]+)(\))")
 RE_H1 = re.compile(r"^#\s+(.*)$", re.M)
 
 # Simbolos que las fuentes de texto (Calibri/Consolas) no contienen: se escriben en modo matematico
@@ -117,6 +118,25 @@ def procesar(texto: str, origen: Path, destinos: dict[Path, str]) -> str:
         return f"{etiqueta} *(ver {Path(ruta).name})*"
 
     return RE_LI.sub(repl, texto)
+
+
+def reescribe_imagenes(texto: str, origen: Path) -> str:
+    """Reescribe las rutas de imagenes a relativas de la raiz del repo.
+
+    En los md sueltos las imagenes se refieren como ../imagenes/x.png (relativo al
+    documento, para que GitHub/VS Code las muestren). El markdown combinado vive en
+    export/ pero pandoc se ejecuta con cwd=RAIZ; reescribir las rutas evita enlaces
+    rotos en el PDF.
+    """
+
+    def repl(m: re.Match) -> str:
+        try:
+            rel = resuelve_ruta(m.group(2), origen).relative_to(RAIZ).as_posix()
+        except ValueError:
+            return m.group(0)  # Imagen fuera del repo: se deja como esta
+        return f"{m.group(1)}{rel}{m.group(3)}"
+
+    return RE_IMG.sub(repl, texto)
 
 
 def encuentra_pandoc() -> str | None:
@@ -196,6 +216,7 @@ def construir(ficheros: list[Path]) -> str:
             texto = texto[: c.start()] + f"# {c.group(1).strip()} {{#{slug(i + 1)}}}" + texto[c.end():]
 
         texto = procesar(texto, fichero, destinos)
+        texto = reescribe_imagenes(texto, fichero)
         texto = normaliza_simbolos(texto)
 
         salto = "" if i == 0 else "\n\n\\newpage\n\n"

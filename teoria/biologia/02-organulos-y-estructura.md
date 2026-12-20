@@ -48,6 +48,8 @@ De la "fábrica" nos quedamos con 4 subsistemas esenciales:
 3. **Inventario** (biomasa) → acumula materia para crecer y dividir.
 4. **Central de mando** (núcleo + ribosomas) → parámetros heredables y su mutación.
 
+![La célula como fábrica: los 4 subsistemas esenciales que modelamos](../imagenes/02-subsistemas-fabrica.png)
+
 Lo demás (Golgi, RE, citosqueleto…) lo ignoramos en la célula genérica: son detalles que no cambian el presupuesto vital.
 
 ## Fuentes

@@ -26,6 +26,8 @@ Es un **trade-off**:
 
 Naturalmente existe una tasa óptima que depende del entorno (en entornos cambiantes conviene más variación). En humanos la tasa por división es del orden de 10⁻⁸–10⁻⁹ por base; en virus ARN, hasta 10⁻⁴. **Nosotros elegiremos $p_m$ como parámetro libre** y estudiaremos su efecto (eso es el experimento de Fase 3).
 
+![Mutación como perturbación gaussiana de los parámetros y el trade-off de la tasa p_m](../imagenes/08-mutacion-gaussiana.png)
+
 ## Deriva genética
 
 En poblaciones pequeñas, la frecuencia de una mutación cambia también por **azar** (deriva), no solo por selección. Efecto práctico: correr la simulación con la misma $p_m$ dos veces da resultados distintos → **hay que promediar sobre muchas corridas** (concepto clave para validar los experimentos de Fase 3).

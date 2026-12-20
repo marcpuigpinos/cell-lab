@@ -31,6 +31,8 @@ Mecanismos típicos:
 
 Este matiz es importante para el proyecto: la muerte no es solo "desaparecer", es **devolver materia al sistema**, de forma limpia (apoptosis) o sucia (necrosis). La necrosis crea realimentación negativa sobre la propia población (más muerte → más residuo → más muerte): base de los ciclos de colapso de Fase 2.
 
+![Homeostasis y los dos interruptores de muerte: apoptosis (limpia) y necrosis (sucia)](../imagenes/07-homeostasis-muerte.png)
+
 ## Residuos: el papel de los lisosomas
 
 - **Autofagia**: la célula se come a sí misma parcialmente para reciclarse en hambruna (mecanismo real de supervivencia a corto plazo: consume su propia biomasa para generar ATP).

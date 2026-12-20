@@ -26,6 +26,8 @@ observación biológica → hipótesis matemática → simulación → comparaci
 
 Este ciclo se repite por fase. No se avanza de fase sin cerrar el anterior (criterios en [plan.md](../../plan.md)).
 
+![El ciclo de modelización: observar, hipotetizar, simular, comparar y ajustar](../imagenes/M00-ciclo-modelizacion.png)
+
 ## Tipos de modelo que usaremos
 
 | Tipo | Qué es | Dónde lo usamos |
@@ -54,6 +56,8 @@ Tomemos la absorción de nutriente (docs [03](../biologia/03-membrana-y-transpor
 2. **Formas matemáticas candidatas**: lineal ($aS$, no satura), logística en $S$ (no tiene sentido aquí), **Monod** $\mu(S) = \mu_{max}\frac{S}{K_s + S}$ (satura en $\mu_{max}$, crece linealmente en $S$ pequeño, está medida experimentalmente desde 1949).
 3. **Elección**: Monod. $K_s$ = concentración a la que la tasa es la mitad de la máxima → medible ("afinidad").
 4. **Verificación cualitativa**: $S \to 0 ⇒ \mu \to 0$; $S \to \infty ⇒ \mu \to \mu_{max}$; monótona creciente. ✔
+
+![Cinética de Monod: la tasa de crecimiento se satura al aumentar el recurso](../imagenes/M00-cinetica-monod.png)
 
 Este mismo patrón (hecho → forma → elección → chequeo) se aplica a cada componente del modelo.
 

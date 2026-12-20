@@ -36,6 +36,8 @@ Flujo: **CRECE → SE DIVIDE → (hijas) CRECE**; desde CRECE se cae a HAMBRE si
 
 Estados posibles por instante: **creciendo**, **hambrienta** (gasta reservas), **en división** (evento puntual), **muerta**.
 
+![Máquina de estados de la célula genérica: crecer, dividirse, pasar hambre o morir](../imagenes/09-estados-celula-generic.png)
+
 ## Variables de estado (lo que la célula "lleva encima")
 
 | Variable | Significado | Doc origen |

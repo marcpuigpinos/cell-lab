@@ -11,6 +11,8 @@ $$ADN \xrightarrow{\text{transcripción}} ARN \xrightarrow{\text{traducción}} P
 - **Proteína**: cadena de aminoácidos plegada; hace *todo el trabajo práctico* (enzimas, estructura, transporte, señalización).
 - El núcleo protege el ADN original; las copias (ARN) salen a trabajar.
 
+![El dogma central de la biología molecular y su papel en el modelo](../imagenes/05-dogma-central-theta.png)
+
 ## Por qué importa para la simulación
 
 1. **Herencia**: la división celular copia el ADN y lo reparte → las hijas llevan las "instrucciones" de la madre. En nuestro modelo, los **parámetros de la célula son su genoma**: se heredan y mutan en la división.
