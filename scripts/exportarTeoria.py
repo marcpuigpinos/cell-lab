@@ -44,6 +44,9 @@ MODELOS_IA: list[str] = []   # recopilados de las notas "> IA: ..." de los docum
 RE_LI = re.compile(r"\[([^\]]+)\]\(([^)\s]*\.md)(#[^)]*)?\)")
 RE_IMG = re.compile(r"(!\[[^\]]*\]\()([^)\s]+)(\))")
 RE_H1 = re.compile(r"^#\s+(.*)$", re.M)
+# Prefijo "NN — " con el que se nombran los documentos; pandoc ya numera los
+# capitulos automaticamente (1., 1.1., ...), asi que en el PDF se omite
+RE_PREFIJO_H1 = re.compile(r"^\d{1,2}\s*[—–-]\s*")
 RE_NOTA_IA = re.compile(
     r"^[ \t]*>[ \t]*IA[ \t]*:[ \t]*(?P<modelos>[^\r\n]+)[ \t]*\r?\n(?:\r?\n)?",
     re.M | re.I,
@@ -254,7 +257,8 @@ def construir(ficheros: list[Path], html: bool = False) -> str:
         cabeceras = list(RE_H1.finditer(texto))
         if cabeceras:
             c = cabeceras[0]
-            texto = texto[: c.start()] + f"# {c.group(1).strip()} {{#{slug(i + 1)}}}" + texto[c.end():]
+            titulo = RE_PREFIJO_H1.sub("", c.group(1).strip())
+            texto = texto[: c.start()] + f"# {titulo} {{#{slug(i + 1)}}}" + texto[c.end():]
 
         texto = procesar(texto, fichero, destinos)
         texto = reescribe_imagenes(texto, fichero)
