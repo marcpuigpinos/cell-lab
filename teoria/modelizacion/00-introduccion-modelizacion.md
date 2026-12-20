@@ -16,10 +16,6 @@ Corolario práctico: si un mecanismo no cambia el comportamiento que nos interes
 
 ## El ciclo de modelización
 
-```
-observación biológica → hipótesis matemática → simulación → comparación → ajuste/rechazo
-```
-
 1. **Observación**: algo hace la biología real (la célula absorbe más rápido cuando hay más nutriente, con saturación).
 2. **Hipótesis matemática**: se formula como ecuación (cinética de Monod).
 3. **Simulación**: se integra numéricamente (Euler/RK4).

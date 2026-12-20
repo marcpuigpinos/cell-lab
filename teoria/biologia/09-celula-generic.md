@@ -19,21 +19,6 @@ Este documento une los ocho anteriores en **una sola definición**: la célula q
 
 ## Estados de la célula
 
-```text
-                    ┌─────────────┐  energía ≥ E_div y B ≥ B_min   ┌────────────┐
-        ┌──────────►│   CRECE     │ ─────────────────────────────► │ SE DIVIDE  │
-        │           └─────────────┘                                └────────────┘
-        │ energía recuperada (absorbe / autofagia)                        │
-        │                                                                 │ 2 hijas
-        │                                                                 ▼
-  ┌──────────┐  energía < E_min                        θ heredado ± mutación → vuelven a CRECE
-  │ HAMBRE   │  sostenida                              ┌──────────────────────────┐
-  └──────────┘ ─────────────────────────────────────► │ MUERE (apoptosis/necrosis)│
-        ▲                                             └──────────────────────────┘
-        │  estrés ambiental: W ≥ W_toxic frena el metabolismo y empuja hacia la muerte
-        └───────────────────────────────────────────────────────────────▲
-```
-
 Flujo: **CRECE → SE DIVIDE → (hijas) CRECE**; desde CRECE se cae a HAMBRE si el ingreso no cubre el mantenimiento, y HAMBRE → MUERE si la energía baja de $E_{min}$ de forma sostenida. El residuo alto ($W \ge W_{toxic}$) actúa como estrés que acelera la caída hacia la muerte.
 
 Estados posibles por instante: **creciendo**, **hambrienta** (gasta reservas), **en división** (evento puntual), **muerta**.

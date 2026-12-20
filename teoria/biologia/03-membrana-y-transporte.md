@@ -42,11 +42,6 @@ Si la célula pierde integridad (rotura, exceso de presión osmótica), el conte
 
 De toda esta biología sale un esquema de **flujo por la frontera**:
 
-```
-entradas:  nutriente(S_ext) ──[transporte dependiente de S_ext, gasta ATP]──► célula
-salidas:   célula ──[CO₂/residuo = subproducto del metabolismo]──► medio(S_ext, residuo W)
-```
-
 ![Flujos por la frontera de la célula: entra nutriente, salen CO₂ y residuos](../imagenes/03-flujos-membrana.png)
 
 1. **Tasa de absorción** creciente con la concentración externa, con saturación (no puede absorber infinitamente rápido) → precursora de la cinética de Monod.

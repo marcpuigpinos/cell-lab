@@ -6,15 +6,6 @@ La célula **no se limita a crecer y vivir**: vive un ciclo, copia su ADN y se p
 
 ## El ciclo celular
 
-```
-        ┌───────────────────────────┐
-        │      INTERFASE            │
-        │  G1 (crece) → S (copia    │       M (mitosis +
-        │  ADN) → G2 (prepara)      │──►    citocinesis)
-        └──────▲────────────────────┘             │
-               │            hijas entran en G1 ◄──┘
-```
-
 ![El ciclo celular como anillo de fases: interfasa G1-S-G2 y fase M](../imagenes/06-ciclo-celular.png)
 
 | Fase | Qué pasa | Análogo en el simulador |

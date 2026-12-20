@@ -19,15 +19,15 @@ Proyecto para simular células vivas: cómo se alimentan, qué residuos generan,
 python scripts/exportarTeoria.py
 ```
 
-Genera `export/teoria.pdf` (25 páginas A4, con portada, índice, 11 diagramas y saltos por documento). Requisitos: `pandoc` (vale `pip install pypandoc-binary`) y un motor LaTeX (`xelatex`, `lualatex`, `pdflatex` o `tectonic`); sin motor LaTeX el script genera HTML en su lugar. Otras opciones: `--html`, `--salida archivo.pdf`, `--titulos a.md b.md`, `--sin-indice`, `--titulo "…"`, `--ayuda`. La carpeta `export/` está en `.gitignore` por ser un artefacto generado.
+Genera `export/teoria.pdf` (25 páginas A4, con portada, índice, 12 diagramas y saltos por documento). Requisitos: `pandoc` (vale `pip install pypandoc-binary`) y un motor LaTeX (`xelatex`, `lualatex`, `pdflatex` o `tectonic`); sin motor LaTeX el script genera HTML en su lugar. Otras opciones: `--html`, `--salida archivo.pdf`, `--titulos a.md b.md`, `--sin-indice`, `--titulo "…"`, `--ayuda`. La carpeta `export/` está en `.gitignore` por ser un artefacto generado.
 
 ## Diagramas de la teoría
 
-Los 11 diagramas de `teoria/imagenes/` están versionados y son generados por script (no a mano):
+Los 12 diagramas de `teoria/imagenes/` están versionados y son generados por script (no a mano):
 
 ```
 python scripts/generar_diagramas.py           # todos → teoria/imagenes/
-python scripts/generar_diagramas.py --solo 06 M00   # solo algunos
+python scripts/generar_diagramas.py --solo 06 M00   # solo algunas claves (01–09, 04B, M0, M1)
 ```
 
 Requiere `matplotlib`. Si se modifican los diagramas, regenerar y revisar; los markdown los referencian con rutas relativas (`../imagenes/…`).

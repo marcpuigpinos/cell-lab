@@ -23,13 +23,7 @@ Consecuencia para el modelo: la energía es un **presupuesto continuo** con ingr
 
 ## La ruta de la glucosa (esquema simplificado)
 
-```
-Glucosa ──glucólisis──► Piruvato ──[con O₂]──► Ciclo de Krebs ──► cadena respiratoria
-   │                        │                                              │
-   │ ATP neto: 2            │ NADH/FADH₂ (electrones de alta energía)     │ ~26-28 ATP (total: ~30-32)
-   ▼                        └──────────────────────────────────────────────┘
-Lactato (sin O₂: solo 2 ATP, pero rápido)              Residuos: CO₂ + H₂O
-```
+![La ruta de la glucosa: glucólisis → piruvato → Krebs → cadena respiratoria (~30–32 ATP); sin O₂ se fermenta a lactato; residuos CO₂ + H₂O](../imagenes/04-ruta-glucosa.png)
 
 Puntos esenciales para la simulación:
 

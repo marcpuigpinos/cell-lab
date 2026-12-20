@@ -9,7 +9,7 @@ editables (no dependen de recursos externos ni de licencias de terceros).
 Uso:
     python scripts/generar_diagramas.py            # genera todos los PNG
     python scripts/generar_diagramas.py --salida otra_carpeta
-    python scripts/generar_diagramas.py --solo 03  # filtra por prefijo
+    python scripts/generar_diagramas.py --solo 03  # solo algunas claves (01-09, 04B, M0, M1)
 
 Salida por defecto: teoria/imagenes/*.png  (versionadas en el repo).
 Requisitos: matplotlib (`pip install matplotlib`).
@@ -219,6 +219,47 @@ def fig_04():
 
     _rotulo(ax, 50, 8, "Eficiencia ~30-35%: no todo el nutriente se vuelve biomasa (Y < 1)",
             fs=9, color=C_SUAVE)
+    return fig
+
+
+# ===========================================================================
+# 04b — Metabolismo: la ruta de la glucosa (esquema simplificado)
+# ===========================================================================
+def fig_04b():
+    fig, ax = _lienzo(9.5, 5.0)
+    _rotulo(ax, 50, 95, "La ruta de la glucosa: de la comida al ATP",
+            fs=13, peso="bold")
+
+    _caja(ax, 2, 62, 15, 15, "Glucosa\n(C₆H₁₂O₆)", fc="#D1FAE5", ec=C_ACENTO2,
+          fs=10, peso="bold")
+    _caja(ax, 26, 62, 13, 15, "Piruvato", fc="#DBEAFE", ec=C_ACENTO, fs=10)
+    _caja(ax, 48, 62, 17, 15, "Ciclo de Krebs\nNADH / FADH₂", fc="#DBEAFE",
+          ec=C_ACENTO, fs=9.5)
+    _caja(ax, 74, 62, 24, 15, "Cadena respiratoria\n≈ 26–28 ATP", fc="#FEF3C7",
+          ec=C_ALERTA, fs=9.5, peso="bold")
+
+    _flecha(ax, (17, 69.5), (26, 69.5), color=C_ACENTO2, lw=2.2)
+    _rotulo(ax, 21.5, 74.5, "glucólisis", fs=8.5)
+    _rotulo(ax, 21.5, 64, "ATP neto: +2", fs=8, color=C_ACENTO2)
+    _flecha(ax, (39, 69.5), (48, 69.5), color=C_ACENTO, lw=2.2)
+    _rotulo(ax, 43.5, 74.5, "con O₂", fs=8.5)
+    _flecha(ax, (65, 69.5), (74, 69.5), color=C_ALERTA, lw=2.2)
+    _rotulo(ax, 69.5, 74.5, "electrones", fs=8.5)
+
+    _caja(ax, 3, 20, 25, 17, "Lactato\n(sin O₂: solo 2 ATP,\npero rápido)",
+          fc="#FEF3C7", ec=C_ALERTA, fs=8.5)
+    _flecha(ax, (10, 62), (10, 37), color=C_SUAVE, lw=1.8, ls="--")
+    _rotulo(ax, 14, 49, "sin O₂\n(fermentación)", fs=8.5, color=C_SUAVE, ha="left")
+
+    _rotulo(ax, 52, 50, "Balance aerobio: ≈ 30–32 ATP por glucosa",
+            fs=10.5, peso="bold", color=C_ACENTO2)
+
+    _caja(ax, 62, 20, 36, 15, "Residuos:  CO₂ + H₂O", fc="#FEE2E2",
+          ec=C_PELIGRO, fs=10, peso="bold")
+    _flecha(ax, (86, 62), (86, 35), color=C_PELIGRO, lw=1.8)
+
+    _rotulo(ax, 50, 7, "Nosotros asumiremos siempre metabolismo aerobio: todo se resume "
+                       "al presupuesto energético del modelo", fs=9, color=C_SUAVE)
     return fig
 
 
@@ -491,6 +532,7 @@ DIAGRAMAS = {
     "02": ("02-subsistemas-fabrica", fig_02),
     "03": ("03-flujos-membrana", fig_03),
     "04": ("04-balance-energetico", fig_04),
+    "04B": ("04-ruta-glucosa", fig_04b),
     "05": ("05-dogma-central-theta", fig_05),
     "06": ("06-ciclo-celular", fig_06),
     "07": ("07-homeostasis-muerte", fig_07),
