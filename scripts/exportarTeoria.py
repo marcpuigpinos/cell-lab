@@ -35,6 +35,10 @@ ORDEN_POR_DEFECTO = [
     "teoria/biologia/08-mutacion-y-variacion.md",
     "teoria/biologia/09-celula-generic.md",
     "teoria/modelizacion/00-introduccion-modelizacion.md",
+    "teoria/modelizacion/01-modelo-EDO-una-celula.md",
+    "teoria/modelizacion/02-poblacion-y-entorno.md",
+    "teoria/modelizacion/03-reproduccion-y-mutacion.md",
+    "teoria/modelizacion/04-espacio-tejidos-especializacion.md",
 ]
 
 TITULO = ""

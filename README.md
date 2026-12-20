@@ -10,7 +10,7 @@ Proyecto para simular células vivas: cómo se alimentan, qué residuos generan,
 |---|---|
 | [journal.md](journal.md) | **Leer primero**: contexto, decisiones vigentes y siguiente paso |
 | [plan.md](plan.md) | Plan completo en 5 fases (0–4), con modelos, validaciones y lecturas |
-| [teoria/](teoria/) | Documentación teórica: `biologia/` (01–09) y `modelizacion/` (00) |
+| [teoria/](teoria/) | Documentación teórica: `biologia/` (01–09), `modelizacion/` (00–04) |
 | [scripts/](scripts/) | Utilidades (exportar la teoría a PDF, generar los diagramas) |
 
 ## Exportar la teoría a PDF
@@ -19,15 +19,15 @@ Proyecto para simular células vivas: cómo se alimentan, qué residuos generan,
 python scripts/exportarTeoria.py
 ```
 
-Genera `export/teoria.pdf` (27 páginas A4: portada → página en blanco → índice → página en blanco, sin numeración; los capítulos empiezan en página nueva con la numeración arrancando en el capítulo 1 como página 1; 12 figuras numeradas). Requisitos: `pandoc` (vale `pip install pypandoc-binary`) y un motor LaTeX (`xelatex`, `lualatex`, `pdflatex` o `tectonic`); sin motor LaTeX el script genera HTML en su lugar. Otras opciones: `--html`, `--salida archivo.pdf`, `--titulos a.md b.md`, `--sin-indice`, `--titulo "…"`, `--ayuda`. La carpeta `export/` está en `.gitignore` por ser un artefacto generado.
+Genera `export/teoria.pdf` (41 páginas A4: portada → página en blanco → índice → página en blanco, sin numeración; los capítulos empiezan en página nueva con la numeración arrancando en el capítulo 1 como página 1; 16 figuras numeradas). Requisitos: `pandoc` (vale `pip install pypandoc-binary`) y un motor LaTeX (`xelatex`, `lualatex`, `pdflatex` o `tectonic`); sin motor LaTeX el script genera HTML en su lugar. Otras opciones: `--html`, `--salida archivo.pdf`, `--titulos a.md b.md`, `--sin-indice`, `--titulo "…"`, `--ayuda`. La carpeta `export/` está en `.gitignore` por ser un artefacto generado.
 
 ## Diagramas de la teoría
 
-Los 12 diagramas de `teoria/imagenes/` están versionados y son generados por script (no a mano):
+Los 16 diagramas de `teoria/imagenes/` están versionados y son generados por script (no a mano):
 
 ```
 python scripts/generar_diagramas.py           # todos → teoria/imagenes/
-python scripts/generar_diagramas.py --solo 06 M00   # solo algunas claves (01–09, 04B, M0, M1)
+python scripts/generar_diagramas.py --solo 06 M00   # solo algunas claves (01–09, 04B, M0, M1, M01–M04)
 ```
 
 Requiere `matplotlib`. Si se modifican los diagramas, regenerar y revisar; los markdown los referencian con rutas relativas (`../imagenes/…`).

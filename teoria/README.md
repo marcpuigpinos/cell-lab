@@ -25,9 +25,13 @@ Lee en orden; cada documento asume el anterior.
 8. [08 — Mutación y variación](biologia/08-mutacion-y-variacion.md) — errores de copia y evolución
 9. [09 — La célula genérica](biologia/09-celula-generic.md) — **síntesis**: especificación completa de la célula que vamos a simular
 
-Después, en el bloque de [modelización](modelizacion/):
+Después, en el bloque de [modelización](modelizacion/) — un documento por fase del plan:
 
 - [00 — Introducción a la modelización](modelizacion/00-introduccion-modelizacion.md) — cómo se pasa de la biología a las ecuaciones
+- [01 — El modelo EDO de una célula](modelizacion/01-modelo-EDO-una-celula.md) — Fase 1: el sistema de EDO de una célula
+- [02 — Población y entorno](modelizacion/02-poblacion-y-entorno.md) — Fase 2: competencia por recurso, quimiosostat
+- [03 — Reproducción y mutación](modelizacion/03-reproduccion-y-mutacion.md) — Fase 3: división con herencia y mutación gaussiana
+- [04 — Espacio, tejidos y especialización](modelizacion/04-espacio-tejidos-especializacion.md) — Fase 4: difusión, rejilla y perfiles de parámetros
 
 ## Convención
 

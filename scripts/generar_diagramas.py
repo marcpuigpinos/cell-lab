@@ -9,7 +9,7 @@ editables (no dependen de recursos externos ni de licencias de terceros).
 Uso:
     python scripts/generar_diagramas.py            # genera todos los PNG
     python scripts/generar_diagramas.py --salida otra_carpeta
-    python scripts/generar_diagramas.py --solo 03  # solo algunas claves (01-09, 04B, M0, M1)
+    python scripts/generar_diagramas.py --solo 03  # solo claves (01-09, 04B, M0, M1, M01-M04)
 
 Salida por defecto: teoria/imagenes/*.png  (versionadas en el repo).
 Requisitos: matplotlib (`pip install matplotlib`).
@@ -27,7 +27,8 @@ matplotlib.use("Agg")  # volcado a fichero, sin pantalla
 
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Wedge
+from matplotlib.lines import Line2D
+from matplotlib.patches import Circle, FancyBboxPatch, FancyArrowPatch, Patch, Wedge
 
 RAIZ = Path(__file__).resolve().parent.parent
 
@@ -525,6 +526,277 @@ def fig_monod():
 
 
 # ===========================================================================
+# M01 — Sistema de EDO: variables de estado y tasas (Fase 1)
+# ===========================================================================
+def fig_m01():
+    fig, ax = _lienzo(9.5, 6.2)
+    _rotulo(ax, 50, 96, "Sistema de EDO — una célula (Fase 1)", fs=13, peso="bold")
+
+    # Entorno -> recurso
+    _caja(ax, 4, 56, 20, 14, "MEDIO\nrecurso  S", fc="#D1FAE5", ec=C_ACENTO2,
+          fs=9.5, peso="bold")
+    # Variables de estado
+    _caja(ax, 40, 56, 20, 14, "Energía  E", fc="#FEF3C7", ec=C_ALERTA,
+          fs=10.5, peso="bold")
+    _caja(ax, 76, 56, 20, 14, "Residuo  W", fc="#FEE2E2", ec=C_PELIGRO,
+          fs=10.5, peso="bold")
+
+    # dE/dt = Y·μ(S)·E − m·E   (asimilación)
+    _flecha(ax, (24, 66), (40, 66), color=C_ACENTO2, lw=2.4)
+    _rotulo(ax, 32, 72, "asimilación\nY·μ(S)·E", fs=9, color=C_ACENTO2, peso="bold")
+
+    # Mantenimiento: pérdida de E
+    _flecha(ax, (46, 56), (46, 44), color=C_PELIGRO, lw=2.2)
+    _rotulo(ax, 44, 50, "mantenimiento\nm·E", fs=9, color=C_PELIGRO, ha="right")
+
+    # Consumo de recurso hacia fuera (del medio)
+    _flecha(ax, (14, 56), (14, 48), color=C_SUAVE, lw=2.0, ls="--")
+    _rotulo(ax, 14, 43.5, "consumo\n(1/Y)·μ(S)·E", fs=9, color=C_SUAVE)
+
+    # Producción de residuo: de E hacia W
+    _flecha(ax, (60, 61), (76, 61), color=C_PELIGRO, lw=2.0, ls="--", rad=0.18)
+    _rotulo(ax, 67, 53, "producción de residuo\n(Yw/Y)·μ(S)·E", fs=9, color=C_PELIGRO)
+
+    # Eliminación: pérdida de W
+    _flecha(ax, (90, 56), (90, 44), color=C_SUAVE, lw=2.2)
+    _rotulo(ax, 87.5, 49, "eliminación\nδ·W", fs=9, color=C_SUAVE, ha="right")
+
+    # Condiciones: muerte y división
+    _rotulo(ax, 27, 24, "muerte si  E < E_min", fs=9.5, color=C_PELIGRO, peso="bold")
+    _rotulo(ax, 50, 16, "muerte si  W > W_toxic", fs=9.5, color=C_PELIGRO, peso="bold")
+    _rotulo(ax, 74, 24, "se divide si  E > E_div", fs=9.5, color=C_ACENTO, peso="bold")
+    _caja(ax, 4, 4, 92, 14,
+          "Estados (E, S, W):   dE/dt = Y·μ(S)·E − m·E        "
+          "dS/dt = (asimilación) − consumo        dW/dt = producción − δ·W",
+          fc="#EFF6FF", ec=C_ACENTO, fs=8.5)
+    return fig
+
+
+# ===========================================================================
+# M02 — Población en quimiosostat (Fase 2)
+# ===========================================================================
+def fig_m02():
+    fig, ax = plt.subplots(figsize=(9.5, 5.8))
+    ax.set_axis_off()
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 100)
+    _rotulo(ax, 50, 96, "Población en quimiosostat (Fase 2)", fs=13, peso="bold")
+
+    # --- reactor ---
+    reactor = FancyBboxPatch((30, 32), 40, 46, boxstyle="round,pad=0.8,rounding_size=4",
+                             linewidth=2.4, facecolor="#EFF6FF", edgecolor=C_ACENTO,
+                             alpha=0.55, zorder=1)
+    ax.add_patch(reactor)
+    _rotulo(ax, 50, 74, "reactor", fs=9.5, color=C_ACENTO, peso="bold")
+
+    # entrada y salida de medio
+    _flecha(ax, (3, 70), (30, 70), color=C_ACENTO2, lw=2.4)
+    _rotulo(ax, 16, 76, "S_in\nrecurso fresco", fs=9, color=C_ACENTO2, ha="center")
+    _flecha(ax, (70, 70), (97, 70), color=C_ACENTO, lw=2.4)
+    _rotulo(ax, 84, 76, "salida\nD·(S_in−S)", fs=9, color=C_ACENTO, ha="center")
+
+    # población y residuo dentro
+    _caja(ax, 34, 46, 32, 16, "POBLACIÓN  N\nS: D·(S_in−S) entra\nW se acumula",
+          fc="#D1FAE5", ec=C_ACENTO2, fs=8.5, peso="bold")
+    _flecha(ax, (50, 46), (50, 38), color=C_PELIGRO, lw=2.0)
+    _rotulo(ax, 47, 42, "residuo  W", fs=9, color=C_PELIGRO, ha="right")
+
+    # ecuaciones clave
+    _caja(ax, 2, 8, 64, 16,
+          "dN/dt = μ(S)(1 − N/K_car)N − μ_death(W)·N\n"
+          "dS/dt = D(S_in − S) − (1/Y)·μ(S)·N",
+          fc="#FEF3C7", ec=C_ALERTA, fs=9.5, peso="bold")
+    _rotulo(ax, 34, 3.5, "D = tasa de dilución\nK_car = capacidad de carga",
+            fs=8.5, color=C_SUAVE)
+
+    # --- inset: parábola logística dN/dt vs N (esquina libre bajo la salida) ---
+    axi = ax.inset_axes([0.70, 0.27, 0.28, 0.30])
+    N = np.linspace(0, 1.0, 400)
+    K_car = 1.0
+    axi.plot(N, N * (1 - N / K_car), color=C_ACENTO, lw=2.2)
+    axi.axhline(0, color=C_SUAVE, lw=1.0)
+    axi.plot([0], [0], "o", ms=5, color=C_PELIGRO, zorder=5)
+    axi.plot([K_car], [0], "o", ms=6, color=C_ACENTO2, zorder=5,
+             markeredgecolor="white", markeredgewidth=1.2)
+    axi.text(0.08, -0.04, "N = 0 (inestable)", ha="center", va="top",
+             fontsize=7.5, color=C_PELIGRO)
+    axi.text(0.95, -0.04, "N = K_car (estable)", ha="center", va="top",
+             fontsize=7.5, color=C_ACENTO2)
+    axi.set_xticks([])
+    axi.set_yticks([])
+    axi.set_xlim(-0.25, 1.35)
+    axi.set_ylim(-0.12, 0.42)
+    for s in ("top", "right"):
+        axi.spines[s].set_visible(False)
+    axi.set_title("dN/dt vs N  ·  equilibrios", fontsize=9)
+
+    return fig
+
+
+# ===========================================================================
+# M03 — División y mutación: descendencia y trade-off (Fase 3)
+# ===========================================================================
+def fig_m03():
+    fig, ax = plt.subplots(figsize=(9.0, 6.6))
+    ax.set_axis_off()
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 100)
+    ax.set_aspect("equal", adjustable="box")
+    _rotulo(ax, 50, 96, "División y mutación (Fase 3)", fs=13, peso="bold")
+
+    def _cel(x, y, r, col, fc, texto):
+        ax.add_patch(Circle((x, y), r, linewidth=1.6, facecolor=fc,
+                            edgecolor=col, zorder=3))
+        ax.text(x, y, texto, ha="center", va="center", fontsize=8.5,
+                color=C_TINTA, zorder=4)
+
+    # división madre -> hijas
+    _cel(50, 72, 9, C_ACENTO, "#DBEAFE", "madre\nθ")
+    _flecha(ax, (42, 65), (20, 46), color=C_SUAVE, lw=1.8, ls="--")
+    _flecha(ax, (58, 65), (80, 46), color=C_SUAVE, lw=1.8, ls="--")
+    _rotulo(ax, 50, 60, "se divide en 2 hijas", fs=8.5, color=C_SUAVE)
+    _cel(14, 38, 7, C_ACENTO2, "#D1FAE5", "θ'")
+    _cel(86, 38, 7, C_ACENTO2, "#D1FAE5", "θ'")
+
+    # campana gaussiana junto a una divisão (esquina superior izquierda libre)
+    axg = ax.inset_axes([0.02, 0.55, 0.20, 0.28])
+    xg = np.linspace(-4, 4, 400)
+    axg.plot(xg, np.exp(-0.5 * xg ** 2), color=C_ACENTO, lw=2.0)
+    axg.fill_between(xg, np.exp(-0.5 * xg ** 2), color=C_ACENTO, alpha=0.15)
+    axg.axvline(0, color=C_SUAVE, lw=1, ls="--")
+    axg.set_xticks([])
+    axg.set_yticks([])
+    axg.set_title("p_m: mutación", fontsize=9)
+    for s in ("top", "right"):
+        axg.spines[s].set_visible(False)
+    _rotulo(ax, 33, 51, "θ' = θ + ε\nε ~ N(0, σ²)\ncon prob. p_m", fs=9,
+            color=C_ACENTO, ha="left")
+
+    # derivado genético / drift en 3-4 generaciones: eje de μ_max
+    _rotulo(ax, 50, 26, "derivado genético (drift) de un parámetro  μ_max",
+            fs=9.5, peso="bold")
+    rng = np.random.default_rng(3)
+    xs = np.array([30, 38, 47, 56])
+    ys = np.array([16, 19, 15, 18]) + rng.normal(0, 0.4, 4)
+    for i in range(3):
+        _flecha(ax, (xs[i], ys[i]), (xs[i + 1], ys[i + 1]), color=C_ACENTO, lw=1.6)
+    for xi, yi in zip(xs, ys):
+        ax.add_patch(Circle((xi, yi), 1.6, facecolor=C_ACENTO, edgecolor=C_TINTA,
+                            linewidth=0.8, zorder=4))
+    _rotulo(ax, 24, 9, "generación 1", fs=8, color=C_SUAVE)
+    _rotulo(ax, 53, 9, "generación 4", fs=8, color=C_SUAVE)
+
+    # trade-off
+    _caja(ax, 66, 4, 32, 16,
+          "recurso abundante ->\ngana la rápida (μ_max alto)\nrecurso escaso -> gana la\n"
+          "eficiente (K_s bajo)",
+          fc="#EFF6FF", ec=C_ACENTO, fs=8.5)
+    return fig
+
+
+# ===========================================================================
+# M04 — Espacio, difusión y tipos celulares (Fase 4)
+# ===========================================================================
+def fig_m04():
+    fig, ax = plt.subplots(figsize=(9.0, 6.6))
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 100)
+    ax.set_aspect("equal", adjustable="box")
+
+    # rejilla 2D (parrilla cuadrada 50x50 en coords 0-100)
+    for gx in range(0, 101, 10):
+        ax.plot([gx, gx], [25, 75], color=C_SUAVE, lw=0.5, alpha=0.35, zorder=1)
+    for gy in range(25, 76, 10):
+        ax.plot([0, 100], [gy, gy], color=C_SUAVE, lw=0.5, alpha=0.35, zorder=1)
+    ax.add_patch(plt.Rectangle((0, 25), 100, 50, fill=False, edgecolor=C_SUAVE,
+                               linewidth=1.4, zorder=2))
+
+    # gradiente de recurso que decae desde un foco (centro 60,60 → celdas en y 50/38)
+    n = 60
+    gx = np.linspace(0, 100, n)
+    gy = np.linspace(25, 75, n)
+    X, Y = np.meshgrid(gx, gy)
+    fx, fy = 60.0, 60.0
+    field = np.exp(-(((X - fx) ** 2 + (Y - fy) ** 2) / (2 * 22.0 ** 2)))
+    grad = ax.imshow(field, extent=[0, 100, 25, 75], origin="lower",
+                     cmap="Greens", alpha=0.55, zorder=0, aspect="auto")
+    ax.set_aspect("equal", adjustable="box")  # imshow resetea el aspect a "auto"
+    ax.set_xticks([0, 20, 40, 60, 80, 100])
+    ax.set_yticks([20, 40, 60])
+    ax.tick_params(labelsize=8, colors=C_SUAVE, length=3)
+    for s in ax.spines.values():
+        s.set_color(C_SUAVE)
+        s.set_linewidth(0.8)
+    ax.text(fx, fy + 4, "foco de\nrecurso S", ha="center", va="bottom",
+            fontsize=8.5, color=C_ACENTO2, fontweight="bold", zorder=5)
+
+    # células (radios distintos, colores por perfil)
+    celulas = [
+        (24, 58, 8.0, C_ACENTO, "BDM", "genérica"),
+        (42, 44, 6.5, C_ACENTO2, "BME", "epitelial"),
+        (64, 38, 7.5, C_ALERTA, "BDM", "muscular"),
+        (84, 56, 5.5, C_PELIGRO, "BDG", "glándula"),
+    ]
+    for cx, cy, r, ecol, tag, nombre in celulas:
+        ax.add_patch(Circle((cx, cy), r, linewidth=1.8, facecolor="white",
+                            edgecolor=ecol, zorder=4))
+        ax.text(cx, cy, tag, ha="center", va="center", fontsize=8,
+                fontweight="bold", color=ecol, zorder=5)
+
+    # difusión: el recurso entra hacia las células, el residuo sale de ellas
+    flechas_in = [((40, 64), (32, 61)),     # -> genérica
+                  ((56, 50), (48, 47)),     # -> epitelial
+                  ((74, 42), (71, 40.5)),   # -> muscular
+                  ((72, 58), (78.5, 57))]   # -> glándula
+    flechas_out = [((17, 52), (13, 45)),    # genérica -> residuo
+                   ((37, 38), (32, 31)),    # epitelial -> residuo
+                   ((61, 30), (55, 22)),    # muscular -> residuo
+                   ((89, 52), (93, 45))]    # glándula -> residuo
+    for (x0, y0), (x1, y1) in flechas_in:
+        ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
+                    arrowprops=dict(arrowstyle="->", color=C_ACENTO, lw=1.3,
+                                    alpha=0.85), zorder=4)
+    for (x0, y0), (x1, y1) in flechas_out:
+        ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
+                    arrowprops=dict(arrowstyle="->", color=C_PELIGRO, lw=1.3,
+                                    alpha=0.85, ls="--"), zorder=4)
+
+    _rotulo(ax, 50, 97, "Espacio, difusión y tipos celulares (Fase 4)",
+            fs=13, peso="bold")
+
+    # leyenda de perfiles y flujos (bajo la rejilla, esquina libre)
+    perfiles = [
+        (C_ACENTO, "genérica (μ_max, K_s medios)"),
+        (C_ACENTO2, "epitelial (K_s bajo)"),
+        (C_ALERTA, "muscular (μ_max alto)"),
+        (C_PELIGRO, "glándula (produce residuo)"),
+        (C_ACENTO, None),
+        (C_PELIGRO, None),
+    ]
+    handles = []
+    for col, texto in perfiles:
+        if texto:
+            handles.append(Patch(facecolor="white", edgecolor=col, lw=1.6,
+                                 label=texto))
+        elif col == C_ACENTO:
+            handles.append(Line2D([0], [0], color=C_ACENTO, lw=1.3,
+                                  label="recurso difunde hacia células"))
+        else:
+            handles.append(Line2D([0], [0], color=C_PELIGRO, lw=1.3, ls="--",
+                                  label="residuo difunde hacia fuera"))
+    lg = ax.legend(handles=handles, loc="upper left", fontsize=7.5, frameon=True,
+                   facecolor="white", edgecolor=C_SUAVE, framealpha=0.95,
+                   bbox_to_anchor=(-0.01, 0.23), title="perfiles celulares",
+                   title_fontsize=8)
+    lg.get_frame().set_linewidth(0.8)
+    cb = fig.colorbar(grad, ax=ax, fraction=0.04, pad=0.02,
+                      ticks=[0.0, 0.25, 0.5, 0.75, 1.0])
+    cb.set_label("recurso S", fontsize=9)
+    cb.ax.tick_params(labelsize=8)
+    return fig
+
+
+# ===========================================================================
 # Registro y ejecucion
 # ===========================================================================
 DIAGRAMAS = {
@@ -540,6 +812,10 @@ DIAGRAMAS = {
     "09": ("09-estados-celula-generic", fig_09),
     "M0": ("M00-ciclo-modelizacion", fig_modelizacion_ciclo),
     "M1": ("M00-cinetica-monod", fig_monod),
+    "M01": ("M01-sistema-ode", fig_m01),
+    "M02": ("M02-quimiosostat", fig_m02),
+    "M03": ("M03-mutacion-lineaje", fig_m03),
+    "M04": ("M04-espacio-difusion", fig_m04),
 }
 
 
