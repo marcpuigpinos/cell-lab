@@ -223,17 +223,19 @@ def front_matter(titulo: str, subtitulo: str, html: bool = False) -> str:
         "  - \\sloppy",
     ]
     if not html:
-        # La portada (titulo + fecha + modelos de IA) ocupa una pagina propia y el
-        # resto (indice y capitulos) empieza en la siguiente. pandoc emite
-        # include-before justo despues del bloque de titulo y antes del indice.
-        # Todo va en un bloque latex crudo para que pandoc no lo reinterprete.
-        cuerpo = ""
-        # La portada (pagina 1) no lleva numero de pagina ni pie
-        cuerpo += "\\thispagestyle{empty}\n"
+        # Orden de paginas: portada -> blanco -> indice -> blanco -> capitulo 1.
+        # Pandoc emite include-before justo despues del bloque de titulo y antes
+        # del indice. Todo va en un bloque latex crudo para que pandoc no lo
+        # reinterprete. Las primeras paginas van sin numero ni pie; el primer
+        # capitulo (montado en construir) reactiva la paginacion desde la 1.
+        cuerpo = "\\thispagestyle{empty}\n"
         if MODELOS_IA:
             modelos = ", ".join(MODELOS_IA)
             cuerpo += "{\\centering\\smallskip\\small IA: " + modelos + "\\par}\n"
-        cuerpo += "\\newpage"
+        cuerpo += "\\newpage\n"
+        cuerpo += "\\pagestyle{empty}\n"   # blanco e indice sin numero ni pie
+        cuerpo += "\\null\n"               # la pagina en blanco existe de verdad
+        cuerpo += "\\newpage\n"
         lineas += [
             "include-before:",
             "  - |",
@@ -266,9 +268,21 @@ def construir(ficheros: list[Path], html: bool = False) -> str:
         texto = reescribe_imagenes(texto, fichero)
         texto = normaliza_simbolos(texto)
 
-        # Cada documento (H1) empieza en pagina nueva; el primero tambien, para que
-        # el indice ocupe su propia pagina (include-before ya puso un salto antes)
-        partes.append("\n\n\\newpage\n\n" + texto.strip())
+        if i == 0:
+            # Indice (ultima pagina sin numero) -> pagina en blanco -> el capitulo 1
+            # arranca con paginacion normal (pie y numero) empezando por la pagina 1
+            bloque = (
+                "\\newpage\n"            # cierra la pagina del indice
+                "\\null\n"               # pagina en blanco
+                "\\newpage\n"            # cierra la pagina en blanco
+                "\\setcounter{page}{1}\n"
+                "\\pagestyle{fancy}\n"
+                "\\thispagestyle{fancy}\n"
+            )
+            partes.append("\n\n```{=latex}\n" + bloque + "```\n\n" + texto.strip())
+        else:
+            # Cada documento (H1) empieza en pagina nueva
+            partes.append("\n\n\\newpage\n\n" + texto.strip())
 
     return front_matter(TITULO, SUBTITULO, html) + "\n".join(partes) + "\n"
 
