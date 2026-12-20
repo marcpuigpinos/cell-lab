@@ -134,10 +134,10 @@ def fig_02():
     _rotulo(ax, 50, 95, "La fábrica celular: los 4 subsistemas que simulamos",
             fs=13, peso="bold")
 
-    membrana = FancyBboxPatch((6, 12), 88, 70, boxstyle="round,pad=1,rounding_size=6",
+    membrana = FancyBboxPatch((2, 10), 96, 76, boxstyle="round,pad=1,rounding_size=6",
                               linewidth=2.4, facecolor="none", edgecolor=C_ACENTO, zorder=1)
     ax.add_patch(membrana)
-    _rotulo(ax, 50, 78, "FRONTERA — membrana (doc 03): entradas y salidas",
+    _rotulo(ax, 50, 81.5, "FRONTERA — membrana (doc 03): entradas y salidas",
             fs=9.5, color=C_ACENTO, peso="bold")
 
     _caja(ax, 12, 52, 34, 18, "MOTOR\nmitocondrias\nnutriente -> energía (ATP)",
@@ -152,10 +152,10 @@ def fig_02():
     _flecha(ax, (46, 61), (54, 61), color=C_ALERTA, lw=2.2)
     _rotulo(ax, 50, 65, "E", fs=10, color=C_ALERTA, peso="bold")
 
-    _flecha(ax, (2, 61), (12, 61), color=C_ACENTO2, lw=2.2)
-    _rotulo(ax, 2, 66, "nutriente", fs=8.5, color=C_ACENTO2, ha="left")
-    _flecha(ax, (88, 32), (98, 32), color=C_PELIGRO, lw=2.2)
-    _rotulo(ax, 98, 37, "residuo", fs=8.5, color=C_PELIGRO, ha="right")
+    _flecha(ax, (3.8, 61), (12, 61), color=C_ACENTO2, lw=2.2)
+    _rotulo(ax, 3.8, 65.8, "nutriente", fs=8.5, color=C_ACENTO2, ha="left")
+    _flecha(ax, (88, 32), (96.2, 32), color=C_PELIGRO, lw=2.2)
+    _rotulo(ax, 96.2, 36.8, "residuo", fs=8.5, color=C_PELIGRO, ha="right")
 
     _rotulo(ax, 50, 6, "Lo demás (Golgi, RE, citoesqueleto...) no cambia el presupuesto vital",
             fs=9, color=C_SUAVE)
@@ -170,17 +170,17 @@ def fig_03():
     _rotulo(ax, 50, 95, "Intercambio con el entorno a través de la membrana",
             fs=13, peso="bold")
 
-    _caja(ax, 4, 38, 26, 30, "ENTORNO\nmedio compartido\nS_ext, residuo W",
+    _caja(ax, 1.5, 38, 22, 30, "ENTORNO\nmedio compartido\nS_ext, residuo W",
           fc="#EFF6FF", ec=C_ACENTO, fs=9.5)
-    _caja(ax, 70, 38, 26, 30, "CÉLULA\nestado interno\nE, B, θ",
+    _caja(ax, 76.5, 38, 22, 30, "CÉLULA\nestado interno\nE, B, θ",
           fc="#ECFDF5", ec=C_ACENTO2, fs=9.5)
 
-    _flecha(ax, (30, 60), (70, 60), color=C_ACENTO2, lw=2.6)
+    _flecha(ax, (24.5, 60), (75.5, 60), color=C_ACENTO2, lw=2.6)
     _rotulo(ax, 50, 66, "absorción  (Monod)", fs=10, color=C_ACENTO2, peso="bold")
     _rotulo(ax, 50, 55, "crece con S_ext y se satura\n-> V_max, K_s  (gasta ATP)",
             fs=8.5, color=C_TINTA)
 
-    _flecha(ax, (70, 45), (30, 45), color=C_PELIGRO, lw=2.2)
+    _flecha(ax, (75.5, 45), (24.5, 45), color=C_PELIGRO, lw=2.2)
     _rotulo(ax, 50, 40, "CO₂ / residuo  (subproducto del metabolismo)",
             fs=9, color=C_PELIGRO)
 
@@ -212,7 +212,7 @@ def fig_04():
     _flecha(ax, (53, 72), (58, 62), color=C_PELIGRO, lw=2.0)
     _flecha(ax, (83, 72), (72, 62), color=C_PELIGRO, lw=2.0)
     _flecha(ax, (68, 40), (68, 30), color=C_ACENTO, lw=2.2)
-    _rotulo(ax, 76, 33, "crecer  (B aumenta)", fs=9, color=C_ACENTO)
+    _rotulo(ax, 70.5, 33, "crecer  (B aumenta)", fs=9, color=C_ACENTO, ha="left")
 
     _caja(ax, 4, 20, 26, 16, "RESIDUO  W\nCO₂ proporcional\nal metabolismo",
           fc="#FEE2E2", ec=C_PELIGRO, fs=9)
@@ -231,17 +231,17 @@ def fig_04b():
     _rotulo(ax, 50, 95, "La ruta de la glucosa: de la comida al ATP",
             fs=13, peso="bold")
 
-    _caja(ax, 2, 62, 15, 15, "Glucosa\n(C₆H₁₂O₆)", fc="#D1FAE5", ec=C_ACENTO2,
+    _caja(ax, 2, 62, 13.5, 15, "Glucosa\n(C₆H₁₂O₆)", fc="#D1FAE5", ec=C_ACENTO2,
           fs=10, peso="bold")
-    _caja(ax, 26, 62, 13, 15, "Piruvato", fc="#DBEAFE", ec=C_ACENTO, fs=10)
+    _caja(ax, 27.5, 62, 11.5, 15, "Piruvato", fc="#DBEAFE", ec=C_ACENTO, fs=10)
     _caja(ax, 48, 62, 17, 15, "Ciclo de Krebs\nNADH / FADH₂", fc="#DBEAFE",
           ec=C_ACENTO, fs=9.5)
     _caja(ax, 74, 62, 24, 15, "Cadena respiratoria\n≈ 26–28 ATP", fc="#FEF3C7",
           ec=C_ALERTA, fs=9.5, peso="bold")
 
-    _flecha(ax, (17, 69.5), (26, 69.5), color=C_ACENTO2, lw=2.2)
+    _flecha(ax, (16.5, 69.5), (26.5, 69.5), color=C_ACENTO2, lw=2.2)
     _rotulo(ax, 21.5, 74.5, "glucólisis", fs=8.5)
-    _rotulo(ax, 21.5, 64, "ATP neto: +2", fs=8, color=C_ACENTO2)
+    _rotulo(ax, 21.5, 64, "ATP neto: +2", fs=7.5, color=C_ACENTO2)
     _flecha(ax, (39, 69.5), (48, 69.5), color=C_ACENTO, lw=2.2)
     _rotulo(ax, 43.5, 74.5, "con O₂", fs=8.5)
     _flecha(ax, (65, 69.5), (74, 69.5), color=C_ALERTA, lw=2.2)
@@ -279,9 +279,9 @@ def fig_05():
     _caja(ax, 71, 55, 24, 20, "PROTEÍNA\nhace el trabajo\n(enzimas, estructura)",
           fc="#D1FAE5", ec=C_ACENTO2, fs=9.5, peso="bold")
     _flecha(ax, (29, 65), (38, 65), color=C_ACENTO, lw=2.2)
-    _rotulo(ax, 33.5, 69, "transcripción", fs=8, color=C_ACENTO)
+    _rotulo(ax, 33.5, 79.5, "transcripción", fs=8, color=C_ACENTO)
     _flecha(ax, (62, 65), (71, 65), color=C_ACENTO2, lw=2.2)
-    _rotulo(ax, 66.5, 69, "traducción", fs=8, color=C_ACENTO2)
+    _rotulo(ax, 66.5, 79.5, "traducción", fs=8, color=C_ACENTO2)
 
     _caja(ax, 20, 18, 60, 22,
           "EN EL MODELO (T2):  no simulamos bases ni proteínas.\n"
@@ -289,7 +289,7 @@ def fig_05():
           "que hace de genotipo: se hereda y muta en la división.",
           fc="#FEF3C7", ec=C_ALERTA, fs=9.5)
     _flecha(ax, (50, 55), (50, 40), color=C_SUAVE, lw=2.0, ls="--")
-    _rotulo(ax, 50, 47, "simplificación", fs=8.5, color=C_SUAVE)
+    _rotulo(ax, 52.5, 47.5, "simplificación", fs=8.5, color=C_SUAVE, ha="left")
     return fig
 
 
@@ -347,7 +347,7 @@ def fig_07():
 
     _caja(ax, 8, 62, 84, 20,
           "HOMEOSTASIS — umbrales y realimentación\n"
-          "poca energía -> prioridad a mantenimiento sobre crecimiento   |   "
+          "poca energía -> prioridad a mantenimiento sobre crecimiento\n"
           "mucho residuo -> se frena el metabolismo",
           fc="#EFF6FF", ec=C_ACENTO, fs=9.5)
 
@@ -402,7 +402,7 @@ def fig_08():
     ax.set_ylabel("calidad media de las hijas")
     ax.set_xlim(5e-5, 5e-1)
     ax.set_ylim(0, 1.1)
-    ax.text(2e-4, 0.95, "muy baja:\napenas variación", fontsize=8, color=C_SUAVE, ha="left")
+    ax.text(5.5e-5, 0.80, "muy baja:\napenas variación", fontsize=8, color=C_SUAVE, ha="left")
     ax.text(1.6e-1, 0.30, "muy alta:\ncarga mutacional", fontsize=8, color=C_SUAVE, ha="right")
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
@@ -563,7 +563,7 @@ def fig_m01():
 
     # Condiciones: muerte y división
     _rotulo(ax, 27, 24, "muerte si  E < E_min", fs=9.5, color=C_PELIGRO, peso="bold")
-    _rotulo(ax, 50, 16, "muerte si  W > W_toxic", fs=9.5, color=C_PELIGRO, peso="bold")
+    _rotulo(ax, 50, 24, "muerte si  W > W_toxic", fs=9.5, color=C_PELIGRO, peso="bold")
     _rotulo(ax, 74, 24, "se divide si  E > E_div", fs=9.5, color=C_ACENTO, peso="bold")
     _caja(ax, 4, 4, 92, 14,
           "Estados (E, S, W):   dE/dt = Y·μ(S)·E − m·E        "
@@ -610,7 +610,7 @@ def fig_m02():
             fs=8.5, color=C_SUAVE)
 
     # --- inset: parábola logística dN/dt vs N (esquina libre bajo la salida) ---
-    axi = ax.inset_axes([0.70, 0.27, 0.28, 0.30])
+    axi = ax.inset_axes([0.715, 0.27, 0.27, 0.29])
     N = np.linspace(0, 1.0, 400)
     K_car = 1.0
     axi.plot(N, N * (1 - N / K_car), color=C_ACENTO, lw=2.2)
@@ -618,10 +618,10 @@ def fig_m02():
     axi.plot([0], [0], "o", ms=5, color=C_PELIGRO, zorder=5)
     axi.plot([K_car], [0], "o", ms=6, color=C_ACENTO2, zorder=5,
              markeredgecolor="white", markeredgewidth=1.2)
-    axi.text(0.08, -0.04, "N = 0 (inestable)", ha="center", va="top",
-             fontsize=7.5, color=C_PELIGRO)
-    axi.text(0.95, -0.04, "N = K_car (estable)", ha="center", va="top",
-             fontsize=7.5, color=C_ACENTO2)
+    axi.text(0.0, -0.05, "N = 0 inestable", ha="left", va="top",
+             fontsize=7, color=C_PELIGRO)
+    axi.text(1.34, -0.05, "N = K_car estable", ha="right", va="top",
+             fontsize=7, color=C_ACENTO2)
     axi.set_xticks([])
     axi.set_yticks([])
     axi.set_xlim(-0.25, 1.35)
