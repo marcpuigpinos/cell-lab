@@ -1,3 +1,5 @@
+> IA: Qwen4-35B-A3B, Qwen3.8-Flash-Next
+
 # Teoría — De la célula viva al modelo matemático
 
 Documentación teórica del proyecto, organizada en dos bloques:

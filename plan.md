@@ -1,3 +1,5 @@
+> IA: Qwen4-35B-A3B, Qwen3.8-Flash-Next
+
 # Plan: Simulador de procesos celulares
 
 Objetivo: construir un software que simule células vivas — alimentación, metabolismo, residuos, reproducción y mutación — empezando por una **célula genérica** (cuya única función es "vivir") y especializándola después para distintos tipos celulares (muscular, neuronal, etc.).

@@ -1,3 +1,5 @@
+> IA: Qwen4-35B-A3B, Qwen3.8-Flash-Next
+
 # 07 — Homeostasis y muerte celular
 
 Una célula no es un saco pasivo: **regula activamente su estado interno** y tiene programas de autodestrucción cuando el daño es irreversible. Esta es la lógica de los "dos interruptores" de supervivencia del simulador.

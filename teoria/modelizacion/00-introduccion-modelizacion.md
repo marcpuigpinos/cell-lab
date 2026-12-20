@@ -1,3 +1,5 @@
+> IA: Qwen4-35B-A3B, Qwen3.8-Flash-Next
+
 # 00 — Introducción a la modelización
 
 Este documento abre el bloque de **modelización**: el puente entre la biología de [../biologia/](../biologia/) y el código. La filosofía rectora está en el paper [Simulating is not always understanding (arXiv:2608.06998)](https://arxiv.org/abs/2608.06998): **modelos mínimos, jerarquías explícitas de complejidad y parámetros con sentido biológico**. No "más detalle = mejor": cada detalle debe estar justificado por la biología y por los datos.

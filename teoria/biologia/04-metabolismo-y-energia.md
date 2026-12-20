@@ -1,3 +1,5 @@
+> IA: Qwen4-35B-A3B, Qwen3.8-Flash-Next
+
 # 04 — Metabolismo y energía
 
 El metabolismo es **todo** lo químico que la célula hace para mantenerse vivo. Es el corazón de la simulación: es lo que convierte "comida" en "vida" (y en basura).

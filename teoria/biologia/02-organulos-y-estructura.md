@@ -1,3 +1,5 @@
+> IA: Qwen4-35B-A3B, Qwen3.8-Flash-Next
+
 # 02 — Orgánulos y estructura
 
 La célula genérica es como una **fábrica autopropulsada**. Cada orgánulo es una "estación de trabajo"; entender la fábrica nos da el mapa de lo que hay que simular. No necesitamos simular todos los orgánulos: bastan los que afectan a la vida (energía, materiales, reproducción).

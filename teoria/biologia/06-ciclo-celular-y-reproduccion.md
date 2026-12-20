@@ -1,3 +1,5 @@
+> IA: Qwen4-35B-A3B, Qwen3.8-Flash-Next
+
 # 06 — Ciclo celular y reproducción
 
 La célula **no se limita a crecer y vivir**: vive un ciclo, copia su ADN y se parte en dos hijas. Este documento es la base directa de la mecánica de reproducción (Fase 2–3).

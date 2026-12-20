@@ -1,3 +1,5 @@
+> IA: Qwen4-35B-A3B, Qwen3.8-Flash-Next
+
 # 09 — La célula genérica: síntesis y especificación
 
 Este documento une los ocho anteriores en **una sola definición**: la célula que vamos a simular. Es el entregable de la Fase 0 del [plan](../../plan.md) y el contrato entre biología y código.

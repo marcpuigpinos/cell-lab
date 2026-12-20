@@ -1,3 +1,5 @@
+> IA: Qwen4-35B-A3B, Qwen3.8-Flash-Next
+
 # 08 — Mutación y variación
 
 La reproducción perfecta daría clones estáticos. La **imperfección de la copia** es el motor de la evolución: sin mutación no hay adaptación, y sin variación no hay selección que observar. Este documento es la base conceptual de la Fase 3.

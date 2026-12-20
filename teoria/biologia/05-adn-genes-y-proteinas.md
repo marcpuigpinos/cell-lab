@@ -1,3 +1,5 @@
+> IA: Qwen4-35B-A3B, Qwen3.8-Flash-Next
+
 # 05 — ADN, genes y proteínas
 
 La célula no solo es "química": también es **información**. El ADN es el plano de la fábrica; entender por qué es relevante nos da la mecánica de herencia y mutación.

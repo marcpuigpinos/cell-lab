@@ -1,3 +1,5 @@
+> IA: Qwen4-35B-A3B, Qwen3.8-Flash-Next
+
 # Simulador de procesos celulares
 
 Proyecto para simular células vivas: cómo se alimentan, qué residuos generan, cómo se reproducen y con qué probabilidad mutan. Se parte de una **célula genérica** (cuya única función es "vivir") y se especializa después por tipos celulares.

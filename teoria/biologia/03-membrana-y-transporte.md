@@ -1,3 +1,5 @@
+> IA: Qwen4-35B-A3B, Qwen3.8-Flash-Next
+
 # 03 — Membrana y transporte
 
 La membrana plasmática es la **frontera inteligente** de la célula: una bicapa de lípidos con proteínas incrustadas que decide qué entra y qué sale. Es la base física de "comerse" y "ensuciar" el entorno, las dos cosas que vamos a simular.
