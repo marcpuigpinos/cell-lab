@@ -13,6 +13,9 @@ out/
 data/raw/
 *.egg-info/
 
+# Documentacion generada por scripts/exportarTeoria.py
+export/
+
 # SO / editores
 Thumbs.db
 Desktop.ini

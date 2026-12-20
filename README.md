@@ -9,6 +9,15 @@ Proyecto para simular células vivas: cómo se alimentan, qué residuos generan,
 | [journal.md](journal.md) | **Leer primero**: contexto, decisiones vigentes y siguiente paso |
 | [plan.md](plan.md) | Plan completo en 5 fases (0–4), con modelos, validaciones y lecturas |
 | [teoria/](teoria/) | Documentación teórica: `biologia/` (01–09) y `modelizacion/` (00) |
+| [scripts/](scripts/) | Utilidades (exportar la teoría a PDF) |
+
+## Exportar la teoría a PDF
+
+```
+python scripts/exportarTeoria.py
+```
+
+Genera `export/teoria.pdf` (22 páginas A4, con portada, índice y saltos por documento). Requisitos: `pandoc` (vale `pip install pypandoc-binary`) y un motor LaTeX (`xelatex`, `lualatex`, `pdflatex` o `tectonic`); sin motor LaTeX el script genera HTML en su lugar. Otras opciones: `--html`, `--salida archivo.pdf`, `--titulos a.md b.md`, `--sin-indice`, `--titulo "…"`, `--ayuda`. La carpeta `export/` está en `.gitignore` por ser un artefacto generado.
 
 ## Estado
 

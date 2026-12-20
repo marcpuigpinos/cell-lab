@@ -56,7 +56,7 @@ Estados posibles por instante: **creciendo**, **hambrienta** (gasta reservas), *
 
 ```text
 por cada célula en cada paso de tiempo dt:
-  1. ABSORBER:      ingestar = V_max · S/(K_s + S) · dt        (Monod, doc 03/04; V_max = capacidad máxima de transporte de la célula)
+  1. ABSORBER:      ingestar = V_max · S/(K_s + S) · dt        (Monod, docs 03/04)
                       if ingestar > S: limitar a S             (no absorber más recurso del que hay)
                     S -= ingestar                                (el medio pierde el recurso absorbido)
                     E += ingestar · Y_E/S                        (rendimiento energético, doc 04)
