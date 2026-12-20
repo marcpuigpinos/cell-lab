@@ -306,7 +306,7 @@ def fig_06():
     r_ext, r_int = 1.0, 0.62
     fases = [
         ("G1\ncrece", 90, 200, C_ACENTO2),
-        ("S\ncopia ADN", 200, 280, C_ACENTO),
+        ("S\ncopia\nADN", 200, 280, C_ACENTO),
         ("G2\nprepara", 280, 330, C_ALERTA),
         ("M\ndivide", 330, 450, C_PELIGRO),
     ]
@@ -314,11 +314,11 @@ def fig_06():
         ax.add_patch(Wedge((0, 0), r_ext, a0, a1, width=r_ext - r_int,
                            facecolor=col, edgecolor="white", linewidth=2, alpha=0.92))
         amed = np.deg2rad((a0 + a1) / 2)
-        rm = (r_ext + r_int) / 2 + 0.04  # sesgo radial: equilibra etiquetas de 1 vs 2 lineas
+        rm = (r_ext + r_int) / 2 + 0.02  # sesgo radial: equilibra etiquetas de 1 vs 2 lineas
         ax.text(rm * np.cos(amed), rm * np.sin(amed), nom, ha="center", va="center",
-                fontsize=10, fontweight="bold", color="white")
+                fontsize=9, fontweight="bold", color="white")
 
-    for a in (60, 170, 250, 320, 410):
+    for a in (0, 90, 180, 270):
         ar = np.deg2rad(a)
         x0, y0 = (r_ext + 0.1) * np.cos(ar), (r_ext + 0.1) * np.sin(ar)
         x1, y1 = (r_ext + 0.1) * np.cos(ar + 0.18), (r_ext + 0.1) * np.sin(ar + 0.18)
