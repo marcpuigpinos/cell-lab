@@ -39,10 +39,15 @@ ORDEN_POR_DEFECTO = [
 
 TITULO = ""
 SUBTITULO = ""
+MODELOS_IA: list[str] = []   # recopilados de las notas "> IA: ..." de los documentos
 
 RE_LI = re.compile(r"\[([^\]]+)\]\(([^)\s]*\.md)(#[^)]*)?\)")
 RE_IMG = re.compile(r"(!\[[^\]]*\]\()([^)\s]+)(\))")
 RE_H1 = re.compile(r"^#\s+(.*)$", re.M)
+RE_NOTA_IA = re.compile(
+    r"^[ \t]*>[ \t]*IA[ \t]*:[ \t]*(?P<modelos>[^\r\n]+)[ \t]*\r?\n(?:\r?\n)?",
+    re.M | re.I,
+)
 
 # Simbolos que las fuentes de texto (Calibri/Consolas) no contienen: se escriben en modo matematico
 MATH_FALLBACK = {
@@ -139,6 +144,24 @@ def reescribe_imagenes(texto: str, origen: Path) -> str:
     return RE_IMG.sub(repl, texto)
 
 
+def recopila_modelos(texto: str) -> str:
+    """Extrae la nota "> IA: modelo1, modelo2" y la quita del texto.
+
+    La nota vive en los .md para dejar constancia de la autoria; en el PDF no
+    tiene sentido repetirla ante cada capitulo, asi que se recopilan todos los
+    modelos y se imprimen una sola vez, en la portada.
+    """
+
+    def repl(m: re.Match) -> str:
+        for modelo in m.group("modelos").split(","):
+            modelo = modelo.strip()
+            if modelo and modelo not in MODELOS_IA:
+                MODELOS_IA.append(modelo)
+        return ""
+
+    return RE_NOTA_IA.sub(repl, texto)
+
+
 def encuentra_pandoc() -> str | None:
     exe = shutil.which("pandoc")
     if exe:
@@ -165,49 +188,67 @@ def encuentra_motor() -> str | None:
     return None
 
 
-def front_matter(titulo: str, subtitulo: str) -> str:
+def front_matter(titulo: str, subtitulo: str, html: bool = False) -> str:
     hoy = dt.date.today().strftime("%d/%m/%Y")
-    return "\n".join(
-        [
-            "---",
-            f'title: "{titulo}"',
-            f'subtitle: "{subtitulo}"',
-            f'author: "Proyecto simulador de procesos celulares"',
-            f'date: "Generado el {hoy}"',
-            "lang: es",
-            "toc-title: Índice",
-            "toc-depth: 1",
-            "fontsize: 11pt",
-            "geometry: a4paper, top=2.3cm, bottom=2.3cm, left=2.2cm, right=2.2cm",
-            "mainfont: Calibri",
-            "monofont: Consolas",
-            "colorlinks: true",
-            "linkcolor: blue",
-            "urlcolor: blue",
-            "link-captions: false",
-            # Nota: no puede haber dos claves header-includes; la ultima ganaria
-            "header-includes:",
-            "  - \\usepackage[dvipsnames]{xcolor}",
-            "  - \\usepackage{longtable,booktabs,array}",
-            "  - \\usepackage{fancyhdr}",
-            "  - \\pagestyle{fancy}",
-            "  - \\fancyfoot[R]{\\footnotesize\\thepage}",
-            "  - \\fancyfoot[L]{\\footnotesize Teoría — simulador de procesos celulares}",
-            "  - \\renewcommand{\\headrulewidth}{0pt}",
-            # Trozos largos (codigo inline) que no caben: mejor linea suelta que invadir el margen
-            "  - \\sloppy",
-            "---",
-            "",
+    lineas = [
+        "---",
+        f'title: "{titulo}"',
+        f'subtitle: "{subtitulo}"',
+        f'author: "Proyecto simulador de procesos celulares"',
+        f'date: "Generado el {hoy}"',
+        "lang: es",
+        "toc-title: Índice",
+        "toc-depth: 1",
+        "fontsize: 11pt",
+        "geometry: a4paper, top=2.3cm, bottom=2.3cm, left=2.2cm, right=2.2cm",
+        "mainfont: Calibri",
+        "monofont: Consolas",
+        "colorlinks: true",
+        "linkcolor: blue",
+        "urlcolor: blue",
+        "link-captions: false",
+        # Nota: no puede haber dos claves header-includes; la ultima ganaria
+        "header-includes:",
+        "  - \\usepackage[dvipsnames]{xcolor}",
+        "  - \\usepackage{longtable,booktabs,array}",
+        "  - \\usepackage{fancyhdr}",
+        "  - \\pagestyle{fancy}",
+        "  - \\fancyfoot[R]{\\footnotesize\\thepage}",
+        "  - \\fancyfoot[L]{\\footnotesize Teoría — simulador de procesos celulares}",
+        "  - \\renewcommand{\\headrulewidth}{0pt}",
+        # Trozos largos (codigo inline) que no caben: mejor linea suelta que invadir el margen
+        "  - \\sloppy",
+    ]
+    if not html:
+        # La portada (titulo + fecha + modelos de IA) ocupa una pagina propia y el
+        # resto (indice y capitulos) empieza en la siguiente. pandoc emite
+        # include-before justo despues del bloque de titulo y antes del indice.
+        # Todo va en un bloque latex crudo para que pandoc no lo reinterprete.
+        cuerpo = ""
+        if MODELOS_IA:
+            modelos = ", ".join(MODELOS_IA)
+            cuerpo += "{\\centering\\smallskip\\small IA: " + modelos + "\\par}\n"
+        cuerpo += "\\newpage"
+        lineas += [
+            "include-before:",
+            "  - |",
+            "    ```{=latex}",
         ]
-    )
+        lineas += ["    " + l for l in cuerpo.split("\n")]
+        lineas += ["    ```"]
+    lineas += ["---", ""]
+    return "\n".join(lineas)
 
 
-def construir(ficheros: list[Path]) -> str:
+def construir(ficheros: list[Path], html: bool = False) -> str:
     destinos = {f: slug(i + 1) for i, f in enumerate(ficheros)}
     partes: list[str] = []
 
     for i, fichero in enumerate(ficheros):
         texto = fichero.read_text(encoding="utf-8")
+
+        # La nota de autoría IA se recopila para la portada y no se repite por capitulo
+        texto = recopila_modelos(texto)
 
         # La cabecera del documento recibe un identificador para recibir los enlaces
         cabeceras = list(RE_H1.finditer(texto))
@@ -222,11 +263,12 @@ def construir(ficheros: list[Path]) -> str:
         salto = "" if i == 0 else "\n\n\\newpage\n\n"
         partes.append(salto + texto.strip())
 
-    return front_matter(TITULO, SUBTITULO) + "\n".join(partes) + "\n"
+    return front_matter(TITULO, SUBTITULO, html) + "\n".join(partes) + "\n"
 
 
 def main() -> int:
     global TITULO, SUBTITULO
+    MODELOS_IA.clear()
 
     p = argparse.ArgumentParser(add_help=False, description="Exporta la teoría a PDF/HTML.")
     p.add_argument("-h", "--ayuda", action="store_true")
@@ -275,7 +317,7 @@ def main() -> int:
     salida.parent.mkdir(parents=True, exist_ok=True)
 
     # pandoc se ejecuta desde la raiz para que resuelva las rutas relativas
-    merged = construir(ficheros)
+    merged = construir(ficheros, html=html)
     temp = salida.parent / f".{salida.stem}.merged.md"
     temp.write_text(merged, encoding="utf-8")
 
@@ -305,6 +347,7 @@ def main() -> int:
 
     print(f"[pandoc] {Path(pandoc).name}  [motor] {motor or 'html'}")
     print(f"[doc]    {len(ficheros)} documentos → {salida}")
+    print(f"[ia]     modelos recopilados: {', '.join(MODELOS_IA) or '(ninguno)'}")
     r = subprocess.run(cmd, cwd=str(RAIZ), capture_output=True, text=True, encoding="utf-8")
     if not a.conservar_md:
         temp.unlink(missing_ok=True)
