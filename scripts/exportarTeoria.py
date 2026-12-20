@@ -217,6 +217,9 @@ def front_matter(titulo: str, subtitulo: str, html: bool = False) -> str:
         "  - \\usepackage{fancyhdr}",
         "  - \\pagestyle{fancy}",
         "  - \\fancyfoot[R]{\\footnotesize\\thepage}",
+        # La plantilla de pandoc pone el numero de pagina en el centro del pie
+        # (~\\fancyfoot[C]){\\thepage}; lo vaciamos para que no salga duplicado
+        "  - \\fancyfoot[C]{}",
         "  - \\fancyfoot[L]{\\footnotesize Teoría — simulador de procesos celulares}",
         "  - \\renewcommand{\\headrulewidth}{0pt}",
         # Trozos largos (codigo inline) que no caben: mejor linea suelta que invadir el margen
