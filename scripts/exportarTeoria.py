@@ -260,8 +260,9 @@ def construir(ficheros: list[Path], html: bool = False) -> str:
         texto = reescribe_imagenes(texto, fichero)
         texto = normaliza_simbolos(texto)
 
-        salto = "" if i == 0 else "\n\n\\newpage\n\n"
-        partes.append(salto + texto.strip())
+        # Cada documento (H1) empieza en pagina nueva; el primero tambien, para que
+        # el indice ocupe su propia pagina (include-before ya puso un salto antes)
+        partes.append("\n\n\\newpage\n\n" + texto.strip())
 
     return front_matter(TITULO, SUBTITULO, html) + "\n".join(partes) + "\n"
 
