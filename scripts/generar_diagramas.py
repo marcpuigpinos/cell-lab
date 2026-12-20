@@ -212,7 +212,7 @@ def fig_04():
     _flecha(ax, (53, 72), (58, 62), color=C_PELIGRO, lw=2.0)
     _flecha(ax, (83, 72), (72, 62), color=C_PELIGRO, lw=2.0)
     _flecha(ax, (68, 40), (68, 30), color=C_ACENTO, lw=2.2)
-    _rotulo(ax, 69.2, 33, "crecer  (B aumenta)", fs=9, color=C_ACENTO)
+    _rotulo(ax, 68, 26.5, "crecer  (B aumenta)", fs=9, color=C_ACENTO)
 
     _caja(ax, 4, 20, 26, 16, "RESIDUO  W\nCO₂ proporcional\nal metabolismo",
           fc="#FEE2E2", ec=C_PELIGRO, fs=9)
