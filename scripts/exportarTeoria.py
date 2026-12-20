@@ -228,6 +228,8 @@ def front_matter(titulo: str, subtitulo: str, html: bool = False) -> str:
         # include-before justo despues del bloque de titulo y antes del indice.
         # Todo va en un bloque latex crudo para que pandoc no lo reinterprete.
         cuerpo = ""
+        # La portada (pagina 1) no lleva numero de pagina ni pie
+        cuerpo += "\\thispagestyle{empty}\n"
         if MODELOS_IA:
             modelos = ", ".join(MODELOS_IA)
             cuerpo += "{\\centering\\smallskip\\small IA: " + modelos + "\\par}\n"
