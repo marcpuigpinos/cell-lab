@@ -48,6 +48,8 @@ The plan's key decision (D5 of the journal): **there is no different code per ce
 | **"Neuron"** | High investment in signaling, zero division | Does not reproduce: invests in "thinking" |
 | **"Epithelial"** | Fast division, high resource dependence | Multiplices quickly but is fragile |
 
+![Four cell types as distinct morphologies: generic, muscle, neuron and epithelial](../images/M04-cell-types.png)
+
 Implementation: each type is a **restriction on the mutation space**. A "muscle" cell cannot mutate toward a "neuronal" profile without paying a viability cost (its $\theta$ stays bounded to the profile's region). That way differentiation **emerges** from the parameter dynamics, not from an `if type == ...` scattered through the engine.
 
 Why this is powerful: one single engine simulates entire tissues, and "typing" a cell = restricting its parameter space. Specialization stops being code and becomes **data** (just another profile).

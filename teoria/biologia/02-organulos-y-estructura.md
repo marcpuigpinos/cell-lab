@@ -18,6 +18,8 @@ La célula genérica es como una **fábrica autopropulsada**. Cada orgánulo es 
 | **Citosqueleto** | Estructura y transporte interno | Muy baja |
 | **Centrosomas** | Organizan el huso durante la división | Media (solo en doc 06) |
 
+![La célula animal y sus orgánulos: membrana plasmática, citoplasma, núcleo, mitocondria, ribosomas, retículo endoplasmático, aparato de Golgi, lisosomas y citosqueleto](../imagenes/02-organulos-celula.png)
+
 ## Compartmentación: por qué importa
 
 Las células eucariotas dividen el trabajo en "habitaciones" separadas por membranas. Esto les permite:

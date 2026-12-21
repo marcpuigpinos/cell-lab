@@ -18,6 +18,8 @@ The generic cell is like a **self-powered factory**. Each organelle is a "workst
 | **Cytoskeleton** | Structure and internal transport | Very low |
 | **Centrosomes** | Organize the spindle during division | Medium (only in doc 06) |
 
+![The animal cell and its organelles: plasma membrane, cytoplasm, nucleus, mitochondrion, ribosomes, endoplasmic reticulum, Golgi apparatus, lysosomes and cytoskeleton](../images/02-cell-organelles.png)
+
 ## Compartmentalization: why it matters
 
 Eukaryotic cells divide labor into "rooms" separated by membranes. This lets them:

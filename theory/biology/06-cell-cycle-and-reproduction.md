@@ -16,6 +16,8 @@ The cell **does not just grow and live**: it lives a cycle, copies its DNA and s
 | **M** | Mitosis: condensed DNA separates into two | assign θ to each daughter |
 | **Cytokinesis** | The membrane constricts: two daughter cells | split the biomass/energy between the two |
 
+![Cytokinesis: the membrane constricts and the cell splits into two daughter cells](../images/06-cell-division.png)
+
 ## Checkpoints: the "yes, you may divide"
 
 The cell has control points (e.g. the G1/S and G2/M *checkpoints*) that ask:

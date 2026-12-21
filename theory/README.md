@@ -9,7 +9,7 @@ Theoretical documentation of the project, organized in two blocks. This folder i
 | **Biology** | [biology/](biology/) | What a generic cell is and does. Only the point equation that is needed; the full equations go in the other block. |
 | **Modeling** | [modeling/](modeling/) | How to translate that biology into equations and simulation. |
 
-The diagrams illustrating the documents live in [images/](images/) (PNGs generated with [scripts/generate_diagrams.py](../scripts/generate_diagrams.py) (formerly `generar_diagramas.py`) using `--lang en`; they are deliberately versioned, not artifacts).
+The figures illustrating the documents live in [images/](images/): 16 diagrams generated with [scripts/generate_diagrams.py](../scripts/generate_diagrams.py) (formerly `generar_diagramas.py`) using `--lang en`, plus 6 AI-generated biological illustrations (image model `qwen-image-2.1-turbo`, hand-reviewed). All are deliberately versioned, not artifacts.
 
 ## Reading order (biology block)
 

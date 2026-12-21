@@ -4,6 +4,8 @@
 
 Project to simulate living cells: how they feed, what waste they generate, how they reproduce and with what probability they mutate. It starts from a **generic cell** (whose only function is to "live") and later specializes by cell types.
 
+The objective is **educational**: to understand, from scratch and step by step, how living cells work and how to translate that biology into a mathematical model and a working simulation. The theory documentation ([teoria/](teoria/) in Spanish, [theory/](theory/) in English) is part of the learning material, not just a reference.
+
 ## How it is organized
 
 | Path | What it contains |
@@ -21,19 +23,25 @@ python scripts/export_theory.py             # Spanish theory -> export/teoria.pd
 python scripts/export_theory.py --lang en   # English theory -> export/theory.pdf
 ```
 
-Generates `export/teoria.pdf` (Spanish) or `export/theory.pdf` (English with `--lang en`) — 41 A4 pages each: cover → blank page → table of contents → blank page, unnumbered; chapters start on a new page with numbering starting at chapter 1 as page 1; 16 numbered figures. Requirements: `pandoc` (`pip install pypandoc-binary` works) and a LaTeX engine (`xelatex`, `lualatex`, `pdflatex` or `tectonic`); without a LaTeX engine the script generates HTML instead. Other options: `--html`, `--output file.pdf`, `--docs a.md b.md`, `--no-toc`, `--title "…"`, `--help`. The `export/` folder is in `.gitignore` because it is a generated artifact.
+Generates `export/teoria.pdf` (Spanish) or `export/theory.pdf` (English with `--lang en`) — 47 A4 pages each: cover → blank page → table of contents → blank page, unnumbered; chapters start on a new page with numbering starting at chapter 1 as page 1; 22 numbered figures. Requirements: `pandoc` (`pip install pypandoc-binary` works) and a LaTeX engine (`xelatex`, `lualatex`, `pdflatex` or `tectonic`); without a LaTeX engine the script generates HTML instead. Other options: `--html`, `--output file.pdf`, `--docs a.md b.md`, `--no-toc`, `--title "…"`, `--help`. The `export/` folder is in `.gitignore` because it is a generated artifact.
 
 ## Theory diagrams
 
-The 16 diagrams in `teoria/imagenes/` (Spanish) and `theory/images/` (English) are versioned and script-generated (not hand-made):
+The 22 figures in `teoria/imagenes/` (Spanish) and `theory/images/` (English) come from two sources:
 
-```
-python scripts/generate_diagrams.py                # all → teoria/imagenes/ (Spanish, default)
-python scripts/generate_diagrams.py --lang en      # all → theory/images/ (English)
-python scripts/generate_diagrams.py --only 06 M00  # only some keys (01–09, 04B, M0, M1, M01–M04)
-```
+- **16 script-generated diagrams** (flowcharts, curves, state machines), versioned and regenerated with:
 
-Requires `matplotlib`. If the diagrams change, regenerate and review; the markdowns reference them with relative paths (`../imagenes/…` in `teoria/`, `../images/…` in `theory/`).
+  ```
+  python scripts/generate_diagrams.py                # all → teoria/imagenes/ (Spanish, default)
+  python scripts/generate_diagrams.py --lang en      # all → theory/images/ (English)
+  python scripts/generate_diagrams.py --only 06 M00  # only some keys (01–09, 04B, M0, M1, M01–M04)
+  ```
+
+  Requires `matplotlib`. If the diagrams change, regenerate and review.
+
+- **6 AI-generated biological illustrations** (prokaryote vs eukaryote, organelle map, membrane transport, DNA helix, cytokinesis, cell types), generated with the `qwen-image-2.1-turbo` image model and hand-reviewed for label spelling. The ones carrying text exist in both languages (`teoria/imagenes/` in Spanish, `theory/images/` in English); the text-free ones (DNA helix, cytokinesis) are the same file in both folders. They are versioned on purpose but are **not** script-generated: never regenerate them with `generate_diagrams.py`; a rejected one is only replaced by generating a new, reviewed version.
+
+The markdowns reference everything with relative paths (`../imagenes/…` in `teoria/`, `../images/…` in `theory/`).
 
 ## Status
 

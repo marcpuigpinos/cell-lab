@@ -35,6 +35,8 @@ En la simulación trabajaremos en **unidades relativas sin escalas físicas abso
 | Reproducción | fisión binaria simple | mitosis + citocinesis |
 | Complejidad | menor | mayor |
 
+![Dos tipos de célula: una bacteria procariota y una célula animal eucariota](../imagenes/01-procariota-vs-eucariota.png)
+
 **Decisión teórica T1:** modelaremos una **célula eucariota genérica simplificada**. Tratamos la mitosis de forma abstracta (doc 06); lo que nos importa es el *presupuesto energético*, no la mecánica molecular completa.
 
 ## Niveles de organización

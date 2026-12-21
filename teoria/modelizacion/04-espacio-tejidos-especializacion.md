@@ -48,6 +48,8 @@ La decisión clave del plan (D5 del journal): **no hay código distinto por tipo
 | **"Neurona"** | Alta inversión en señalización, división nula | No se reproduce: invierte en "pensar" |
 | **"Epitelial"** | División rápida, alta dependencia de recurso | Se multiplica deprisa pero es frágil |
 
+![Cuatro tipos celulares como morfologías distintas: genérica, muscular, neurona y epitelial](../imagenes/M04-tipos-celulares.png)
+
 Implementación: cada tipo es una **restricción al espacio de mutación**. Una célula "muscular" no puede mutar hacia un perfil "neuronal" sin pagar un coste de viabilidad (su $\theta$ queda acotado a la región del perfil). Así la diferenciación **emerge** de la dinámica de parámetros, no de un `if tipo == ...` esparcido por el motor.
 
 Por qué esto es potente: un mismo motor simula tejidos enteros, y "tipar" una célula = restringir su espacio de parámetros. La especialización deja de ser código y pasa a ser **datos** (un perfil más).

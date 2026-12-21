@@ -35,6 +35,8 @@ In the simulation we will work in **relative units without absolute physical sca
 | Reproduction | simple binary fission | mitosis + cytokinesis |
 | Complexity | lower | higher |
 
+![Two kinds of cell: a prokaryotic bacterium and an eukaryotic animal cell](../images/01-prokaryote-vs-eukaryote.png)
+
 **Theoretical decision T1:** we will model a **simplified generic eukaryotic cell**. We treat mitosis abstractly (doc 06); what matters to us is the *energy budget*, not the complete molecular mechanics.
 
 ## Levels of organization

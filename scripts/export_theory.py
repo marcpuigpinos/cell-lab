@@ -189,6 +189,79 @@ def collect_ai_models(text: str) -> str:
     return RE_AI_NOTE.sub(repl, text)
 
 
+def no_highlight_flag(pandoc: str) -> list[str]:
+    """Disable code highlighting with whichever flag the pandoc binary knows.
+
+    --syntax-highlighting=none is the documented flag (pandoc >= 3.9 in the
+    journal's history), but some pandoc builds reject it as unknown option;
+    those accept --no-highlight instead. If neither exists, fall back to
+    pandoc's default (the pseudo-code block uses the `text` language, which
+    is not highlighted anyway).
+    """
+    try:
+        help_text = subprocess.run(
+            [pandoc, "--help"], capture_output=True, text=True, encoding="utf-8"
+        ).stdout
+    except OSError:
+        return []
+    if "--syntax-highlighting" in help_text:
+        return ["--syntax-highlighting=none"]
+    if "--no-highlight" in help_text:
+        return ["--no-highlight"]
+    return []
+
+
+def pick_font(requested: str, fallbacks: list[str]) -> str:
+    """Return a font family that actually exists on this machine.
+
+    The documented PDF layout uses Calibri/Consolas (the MiKTeX machine in the
+    journal history). Where they are not installed, fall back to substitutes:
+    Carlito is metric-compatible with Calibri, so the page-by-page tuned
+    pagination survives the swap. If fontconfig is unavailable (e.g. Windows),
+    keep the documented fonts and let fontspec report as before.
+    """
+    try:
+        out = subprocess.run(
+            ["fc-list", ":", "family"], capture_output=True, text=True, encoding="utf-8"
+        ).stdout
+    except (OSError, ValueError):
+        return requested
+    families = {f.strip() for line in out.splitlines() for f in line.split(",")}
+    for cand in [requested, *fallbacks]:
+        if cand in families:
+            return cand
+    return requested
+
+
+MAIN_FONT = pick_font("Calibri", ["Carlito", "Liberation Sans"])
+# Static families only: variable fonts (e.g. Noto Sans Mono) make xdvipdfmx
+# die with "Invalid font: -1" under XeTeX on some installs.
+MONO_FONT = pick_font("Consolas", ["Liberation Mono", "Adwaita Mono", "Latin Modern Mono", "Noto Sans Mono"])
+
+BABEL_LANG_FILES = {"es": "spanish", "en": "english"}
+
+
+def babel_available(lang: str) -> bool:
+    """True when babel has the language dictionary installed.
+
+    Minimal TeX Live installs ship babel-english but not babel-spanish, and
+    pandoc's \\usepackage[..]{babel} then fails the whole build. When the
+    dictionary is missing the `lang` metadata is simply omitted: the text
+    still typesets (XeLaTeX handles UTF-8 natively), only hyphenation and
+    language shorthands fall back to the defaults.
+    """
+    name = BABEL_LANG_FILES.get(lang)
+    if not name:
+        return False
+    try:
+        out = subprocess.run(
+            ["kpsewhich", f"{name}.ldf"], capture_output=True, text=True, encoding="utf-8"
+        )
+    except (OSError, ValueError):
+        return True  # no kpsewhich available: keep the documented behaviour
+    return bool(out.stdout.strip())
+
+
 def find_pandoc() -> str | None:
     exe = shutil.which("pandoc")
     if exe:
@@ -228,13 +301,13 @@ def front_matter(title: str, subtitle: str, html: bool = False, lang: str = "es"
         f'subtitle: "{subtitle}"',
         f'author: "{author}"',
         (f'date: "Generated on {today}"' if en else f'date: "Generado el {today}"'),
-        f"lang: {lang}",
+        *([f"lang: {lang}"] if babel_available(lang) else []),
         ("toc-title: Table of contents" if en else "toc-title: Índice"),
         "toc-depth: 1",
         "fontsize: 11pt",
         "geometry: a4paper, top=2.3cm, bottom=2.3cm, left=2.2cm, right=2.2cm",
-        "mainfont: Calibri",
-        "monofont: Consolas",
+        f"mainfont: {MAIN_FONT}",
+        f"monofont: {MONO_FONT}",
         "colorlinks: true",
         "linkcolor: blue",
         "urlcolor: blue",
@@ -398,8 +471,10 @@ def main() -> int:
     ]
     if not html:
         # The code blocks are ASCII diagrams: without highlighting we avoid the
-        # Highlighting environment, which fails with some LaTeX versions
-        cmd += ["--syntax-highlighting=none"]
+        # Highlighting environment, which fails with some LaTeX versions.
+        # The flag name differs between pandoc versions (--syntax-highlighting
+        # is unknown on some installs), so probe which one the binary knows.
+        cmd += no_highlight_flag(pandoc)
         lua_filter = ROOT / "scripts" / "adjust_code.lua"
         if lua_filter.is_file():
             # Adjusts each block's font size so it does not overflow

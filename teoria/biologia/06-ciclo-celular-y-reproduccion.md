@@ -16,6 +16,8 @@ La célula **no se limita a crecer y vivir**: vive un ciclo, copia su ADN y se p
 | **M** | Mitosis: el ADN condensado se separa en dos | asignar θ a cada hija |
 | **Citocinesis** | La membrana se estrangula: dos células hijas | partir la biomasa/energía entre las dos |
 
+![La citocinesis: la membrana se estrangula y la célula se parte en dos hijas](../imagenes/06-division-celular.png)
+
 ## Checkpoints: el "sí, puede dividirse"
 
 La célula tiene puntos de control (p. ej. *checkpoint* G1/S y G2/M) que preguntan:

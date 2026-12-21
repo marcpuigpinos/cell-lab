@@ -28,6 +28,8 @@ La clave: el transporte pasivo se mueve **a favor del gradiente de concentració
 
 **Dato clave para el proyecto:** la célula "come" por *endocitosis* (partículas grandes, gasta ATP) o por transportadores (moléculas pequeñas, pasivo o activo según el caso); "defeca" los gases pequeños (CO₂, O₂) por **difusión simple** (pasiva, no gasta ATP) y los residuos grandes por *exocitosis* (gasta ATP). Matiz importante para el modelo: la **absorción es costosa** (transportadores + gradientes), pero la **eliminación de CO₂ es gratis** (sale sola a favor de su gradiente).
 
+![La bicapa lipídica y sus mecanismos de transporte: difusión simple, difusión facilitada, ósmosis, transporte activo, endocitosis y exocitosis](../imagenes/03-bicapa-y-transporte.png)
+
 ## Potencial de membrana y señalización
 
 La membrana mantiene una diferencia de carga eléctrica (aprox. −70 mV en neuronas) y receptores que detectan moléculas del entorno (hormonas, nutrientes). Esto permite que la célula **responda** a su medio: más nutriente → más absorción; toxina → cerrarse.

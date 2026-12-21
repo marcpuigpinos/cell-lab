@@ -13,6 +13,8 @@ $$DNA \xrightarrow{\text{transcription}} RNA \xrightarrow{\text{translation}} Pr
 - **Protein**: a folded chain of amino acids; it does *all the practical work* (enzymes, structure, transport, signaling).
 - The nucleus protects the original DNA; the copies (RNA) go out to work.
 
+![The DNA double helix](../images/05-double-helix.png)
+
 ![The central dogma of molecular biology and its role in the model](../images/05-central-dogma-theta.png)
 
 ## Why it matters for the simulation

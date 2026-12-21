@@ -28,6 +28,8 @@ The key: passive transport moves **along the concentration gradient** and self-c
 
 **Key fact for the project:** the cell "eats" by *endocytosis* (large particles, costs ATP) or by transporters (small molecules, passive or active depending on the case); it "defecates" small gases (CO₂, O₂) by **simple diffusion** (passive, costs no ATP) and large waste by *exocytosis* (costs ATP). Important nuance for the model: **uptake is costly** (transporters + gradients), but **CO₂ removal is free** (it leaves on its own along its gradient).
 
+![The lipid bilayer and its transport mechanisms: simple diffusion, facilitated diffusion, osmosis, active transport, endocytosis and exocytosis](../images/03-membrane-and-transport.png)
+
 ## Membrane potential and signaling
 
 The membrane maintains a charge difference (approx. −70 mV in neurons) and receptors that detect molecules from the environment (hormones, nutrients). This lets the cell **respond** to its medium: more nutrient → more uptake; toxin → close up.
