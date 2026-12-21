@@ -1,196 +1,196 @@
 > IA: Qwen4-35B-A3B, Qwen3.8-Flash-Next
 
-# Plan: Simulador de procesos celulares
+# Plan: Cell processes simulator
 
-Objetivo: construir un software que simule células vivas — alimentación, metabolismo, residuos, reproducción y mutación — empezando por una **célula genérica** (cuya única función es "vivir") y especializándola después para distintos tipos celulares (muscular, neuronal, etc.).
+Goal: build software that simulates living cells — feeding, metabolism, waste, reproduction and mutation — starting from a **generic cell** (whose only function is to "live") and later specializing it for different cell types (muscle, neuron, etc.).
 
-Abordaje: **de lo simple a lo complejo**, validando cada fase antes de añadir detalles (ver [Simulating is not always understanding, arXiv:2608.06998](https://arxiv.org/abs/2608.06998), que argumenta a favor de modelos mínimos con jerarquías explícitas de complejidad).
+Approach: **from simple to complex**, validating each phase before adding details (see [Simulating is not always understanding, arXiv:2608.06998](https://arxiv.org/abs/2608.06998), which argues for minimal models with explicit hierarchies of complexity).
 
 ---
 
-## Fase 0 — Fundamentos teóricos (biología de la célula genérica)
+## Phase 0 — Theoretical foundations (biology of the generic cell)
 
-**Objetivo:** documentar la biología mínima necesaria como *especificación* del software, sin requerir conocimientos previos de biología.
+**Goal:** document the minimum biology needed as a *specification* for the software, without requiring prior biology knowledge.
 
-### Qué estudiar
-- **Estructura y función de la célula eucariota**: membrana, citoplasma, núcleo, mitocondrias, ribosomas, lisosomas.
-- **Metabolismo**: glucólisis, respiración celular, ATP como "moneda energética".
-- **Homeostasis**: cómo la célula regula su medio interno.
-- **Ciclo celular y mitosis**: fases (G1, S, G2, M), replicación del ADN, división binaria.
-- **Mutación y variación**: errores de replicación del ADN, mutación puntual, variación heredable.
+### What to study
+- **Structure and function of the eukaryotic cell**: membrane, cytoplasm, nucleus, mitochondria, ribosomes, lysosomes.
+- **Metabolism**: glycolysis, cellular respiration, ATP as the "energy currency".
+- **Homeostasis**: how the cell regulates its internal medium.
+- **Cell cycle and mitosis**: phases (G1, S, G2, M), DNA replication, binary division.
+- **Mutation and variation**: DNA replication errors, point mutation, heritable variation.
 
-### Lecturas
-- **Alberts et al., _Molecular Biology of the Cell_** (6ª ed.: cap. 1 "Cells", cap. 2 "Chemical Components of Cells", cap. 11 transporte de membrana, caps. 5–6 ADN, cap. de ciclo celular). Es el libro de referencia; los dos primeros capítulos son accesibles sin formación biomédica. Disponible en NCBI Bookshelf: [https://www.ncbi.nlm.nih.gov/books/NBK21054/](https://www.ncbi.nlm.nih.gov/books/NBK21054/)
-- **OpenStax Biology 2e** (libro de texto gratuito; también hay edición en español, *Biología 2e*): el bloque de la célula está en "The Cell" y el de transporte en "Structure and Function of Plasma Membranes". Enlazamos la portada del libro (los enlaces profundos por capítulo cambian con frecuencia): [https://openstax.org/details/books/biology-2e](https://openstax.org/details/books/biology-2e)
-- Khan Academy, [Unidad: Biología de la célula](https://es.khanacademy.org/science/biology/structure-of-a-cell) — buena para una primera pasada visual.
-- Conceptos de referencia rápida (Wikipedia, con fuentes): [Célula](https://es.wikipedia.org/wiki/C%C3%A9lula), [Mitosis](https://es.wikipedia.org/wiki/Mitosis), [Metabolismo](https://es.wikipedia.org/wiki/Metabolismo), [ATP](https://es.wikipedia.org/wiki/Adenos%C3%ADn_trifosfato), [Mutación (biología)](https://es.wikipedia.org/wiki/Mutaci%C3%B3n).
+### Readings
+- **Alberts et al., _Molecular Biology of the Cell_** (6th ed.: ch. 1 "Cells", ch. 2 "Chemical Components of Cells", ch. 11 membrane transport, chs. 5–6 DNA, the cell-cycle chapter). It is the reference book; the first two chapters are accessible without a biomedical background. Available on NCBI Bookshelf: [https://www.ncbi.nlm.nih.gov/books/NBK21054/](https://www.ncbi.nlm.nih.gov/books/NBK21054/)
+- **OpenStax Biology 2e** (free textbook; a Spanish edition, *Biología 2e*, also exists): the cell block is in "The Cell" and the transport block in "Structure and Function of Plasma Membranes". We link the book's cover (deep per-chapter links change frequently): [https://openstax.org/details/books/biology-2e](https://openstax.org/details/books/biology-2e)
+- Khan Academy, [Unit: Cell biology](https://en.khanacademy.org/science/biology/structure-of-a-cell) — good for a first visual pass.
+- Quick-reference concepts (Wikipedia, with sources): [Cell](https://en.wikipedia.org/wiki/Cell_(biology)), [Mitosis](https://en.wikipedia.org/wiki/Mitosis), [Metabolism](https://en.wikipedia.org/wiki/Metabolism), [ATP](https://en.wikipedia.org/wiki/Adenosine_triphosphate), [Mutation (biology)](https://en.wikipedia.org/wiki/Mutation).
 
-### Entregable
-Una **especificación funcional** (documento o tabla en este repo) con:
+### Deliverable
+A **functional specification** (document or table in this repo) with:
 
-| Elemento | Descripción |
+| Element | Description |
 |---|---|
-| Estado de la célula | energía (ATP), biomasa/masa, edad, genoma (parámetros), tipo |
-| Entradas | nutriente del medio, espacio disponible |
-| Salidas | residuos al medio, células hijas (división), células muertas |
-| Transiciones | crecer, dividirse, diferenciarse, morir (apoptosis/necrosis) |
-| Condiciones de muerte | energía < umbral, toxicidad del residuo > umbral |
+| Cell state | energy (ATP), biomass/mass, age, genome (parameters), type |
+| Inputs | nutrient from the medium, available space |
+| Outputs | waste to the medium, daughter cells (division), dead cells |
+| Transitions | grow, divide, differentiate, die (apoptosis/necrosis) |
+| Death conditions | energy < threshold, waste toxicity > threshold |
 
 ---
 
-## Fase 1 — Modelo matemático de UNA célula
+## Phase 1 — Mathematical model of ONE cell
 
-**Objetivo:** simular en Python (numpy + matplotlib) el ciclo de vida energético de una única célula mediante EDOs.
+**Goal:** simulate in Python (numpy + matplotlib) the energy life cycle of a single cell using ODEs.
 
-### Modelo
-Variables de estado: energía `E`, recurso disponible `S`, residuo `W`.
+### Model
+State variables: energy `E`, available resource `S`, waste `W`.
 
-Notación de rendimientos (para no reutilizar símbolos): $Y_{E/S}$ = energía retenida por unidad de recurso consumido; $Y_{W/S}$ = residuo generado por unidad de recurso consumido. El consumo de recurso se acopla al consumo por la relación estequiométrica $1/Y_{E/S}$.
+Yield notation (to avoid reusing symbols): $Y_{E/S}$ = energy retained per unit of resource consumed; $Y_{W/S}$ = waste generated per unit of resource consumed. Resource consumption is coupled to uptake through the stoichiometric relation $1/Y_{E/S}$.
 
-- **Cinética de Monod** — tasa específica de crecimiento dependiente del recurso (Monod, 1949, *Ann. Inst. Pasteur*; descripción en [Wikipedia: Monod equation](https://en.wikipedia.org/wiki/Monod_equation)):
+- **Monod kinetics** — resource-dependent specific growth rate (Monod, 1949, *Ann. Inst. Pasteur*; description on [Wikipedia: Monod equation](https://en.wikipedia.org/wiki/Monod_equation)):
 
   $$\mu(S) = \mu_{max}\,\frac{S}{K_s + S}$$
 
-- **Balance energético:**
+- **Energy balance:**
 
-  $$\frac{dE}{dt} = \underbrace{Y_{E/S}\,\mu(S)\,E}_{\text{asimilación}} - \underbrace{m\,E}_{\text{mantenimiento}}$$
+  $$\frac{dE}{dt} = \underbrace{Y_{E/S}\,\mu(S)\,E}_{\text{assimilation}} - \underbrace{m\,E}_{\text{maintenance}}$$
 
-  con $m$ = gasto basal. (En Fase 1 no hay biomasa explícita, así que el mantenimiento se aproxima como $m\,E$; cuando exista $B$, lo correcto es $m\,B$ — ver [09-celula-generic.md](teoria/biologia/09-celula-generic.md).)
+  where $m$ = basal expenditure. (Phase 1 has no explicit biomass, so maintenance is approximated as $m\,E$; once $B$ exists, the correct form is $m\,B$ — see [09-generic-cell.md](theory/biology/09-generic-cell.md).)
 
-- **Consumo de recurso** (ecuación que cierra el sistema; sin ella el caso "recurso agotado" no es formulable):
+- **Resource consumption** (equation closing the system; without it the "resource exhausted" case cannot be formulated):
 
   $$\frac{dS}{dt} = -\,\frac{1}{Y_{E/S}}\,\mu(S)\,E$$
 
-- **Residuo proporcional al consumo:**
+- **Waste proportional to consumption:**
 
-  $$\frac{dW}{dt} = \underbrace{\frac{Y_{W/S}}{Y_{E/S}}\,\mu(S)\,E}_{\text{producción}} - \underbrace{\delta\,W}_{\text{eliminación/dilución}}$$
+  $$\frac{dW}{dt} = \underbrace{\frac{Y_{W/S}}{Y_{E/S}}\,\mu(S)\,E}_{\text{production}} - \underbrace{\delta\,W}_{\text{removal/dilution}}$$
 
-  ($\delta$ = eliminación/dilución del residuo. Equivale a $-\,Y_{W/S}\,dS/dt - \delta W$, pero escrita en términos del flujo metabólico para que no dependa de la deriva de $S$.)
+  ($\delta$ = waste removal/dilution. Equivalent to $-\,Y_{W/S}\,dS/dt - \delta W$, but written in terms of metabolic flux so it does not depend on the drift of $S$.)
 
-- **División:** si $E > E_{div}$, la célula se divide. En la Fase 1 se modela como **evento puntual** (la célula reparte su energía y reinicia su estado); la división real con hijas emergentes llega en Fases 2–3.
-- **Muerte:** si $E < E_{min}$ o $W > W_{toxic}$ (umbral de toxicidad del residuo).
+- **Division:** if $E > E_{div}$, the cell divides. In Phase 1 this is modeled as a **point event** (the cell splits its energy and resets its state); true division with emergent daughters arrives in Phases 2–3.
+- **Death:** if $E < E_{min}$ or $W > W_{toxic}$ (waste toxicity threshold).
 
-### Parámetros del modelo (plantilla exigida por teoria/modelizacion/00)
+### Model parameters (template required by theory/modeling/00)
 
-Rangos **adimensionales/relativos** (no hay unidades físicas absolutas, ver doc 01). `→` = pendiente de calibrar en la implementación.
+**Dimensionless relative** ranges (there are no absolute physical units, see doc 01). `→` = to be calibrated during implementation.
 
-| Parámetro | Significado biológico | Valor por defecto | Rango plausible | Fuente |
+| Parameter | Biological meaning | Default value | Plausible range | Source |
 |---|---|---|---|---|
-| $\mu_{max}$ | Velocidad máxima de crecimiento metabólico | 1.0 | (0, 5] | Supuesto de diseño (escala relativa) |
-| $K_s$ | Avidad por el recurso ($\mu=\mu_{max}/2$ en $S=K_s$) | 0.5 | (0, 5] | Monod 1949 (concepto); valor = supuesto |
-| $Y_{E/S}$ | Energía retenida por recurso consumido | 0.35 | (0, 1] | Eficiencia aerobia ~30–35% (doc 04) |
-| $Y_{W/S}$ | Residuo generado por recurso consumido | 1.0 | (0, 2] | Supuesto de diseño ($CO_2$ por glucosa) |
-| $m$ | Gasto basal de mantenimiento | 0.05 | [0, 1] | Doc 04; valor = supuesto |
-| $\delta$ | Eliminación/dilución del residuo | 0.02 | [0, 1] | Supuesto de diseño |
-| $E_{div}$ | Umbral de división | 2.0 | > $E_{min}$ | Doc 06; valor = supuesto |
-| $E_{min}$ | Umbral de muerte por hambre | 0.05 | (0, 1) | Doc 07; valor = supuesto |
-| $W_{toxic}$ | Umbral de toxicidad | → | → | Doc 07/08; candidato a mutable |
-| $S_0$, $W_0$ | Condiciones iniciales del medio | 5.0, 0.0 | ≥ 0 | Experimental |
+| $\mu_{max}$ | Maximum metabolic growth rate | 1.0 | (0, 5] | Design assumption (relative scale) |
+| $K_s$ | Affinity for the resource ($\mu=\mu_{max}/2$ at $S=K_s$) | 0.5 | (0, 5] | Monod 1949 (concept); value = assumption |
+| $Y_{E/S}$ | Energy retained per resource consumed | 0.35 | (0, 1] | Aerobic efficiency ~30–35% (doc 04) |
+| $Y_{W/S}$ | Waste generated per resource consumed | 1.0 | (0, 2] | Design assumption ($CO_2$ per glucose) |
+| $m$ | Basal maintenance expenditure | 0.05 | [0, 1] | Doc 04; value = assumption |
+| $\delta$ | Waste removal/dilution | 0.02 | [0, 1] | Design assumption |
+| $E_{div}$ | Division threshold | 2.0 | > $E_{min}$ | Doc 06; value = assumption |
+| $E_{min}$ | Starvation death threshold | 0.05 | (0, 1) | Doc 07; value = assumption |
+| $W_{toxic}$ | Toxicity threshold | → | → | Doc 07/08; mutation candidate |
+| $S_0$, $W_0$ | Initial medium conditions | 5.0, 0.0 | ≥ 0 | Experimental |
 
-### Lecturas
+### Readings
 - **Monod equation**: https://en.wikipedia.org/wiki/Monod_equation
-- **Ecuaciones diferenciales y método de Euler/RK4**: cualquier texto introductorio; p. ej. [Wikipedia: Runge–Kutta methods](https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods). En Python: `scipy.integrate.solve_ivp`.
-- **Logistic growth** (crecimiento con capacidad limitada): https://en.wikipedia.org/wiki/Logistic_function — base del crecimiento poblacional de la fase 2.
+- **Differential equations and the Euler/RK4 method**: any introductory text; e.g. [Wikipedia: Runge–Kutta methods](https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods). In Python: `scipy.integrate.solve_ivp`.
+- **Logistic growth** (growth with a limited carrying capacity): https://en.wikipedia.org/wiki/Logistic_function — basis of the phase 2 population growth.
 
-### Validación
-1. Recurso ilimitado → crecimiento exponencial hasta el umbral de división.
-2. Recurso agotado → declive energético y muerte.
-3. Residuo muy alto → muerte antes por toxicidad que por hambre.
+### Validation
+1. Unlimited resource → exponential growth up to the division threshold.
+2. Resource exhausted → energy decline and death.
+3. Very high waste → death from toxicity before starvation.
 
 ---
 
-## Fase 2 — Población y entorno (modelo de agentes)
+## Phase 2 — Population and environment (agent model)
 
-**Objetivo:** escalar de 1 a N células compitiendo por un recurso compartido, con residuo global (contaminación del medio).
+**Goal:** scale from 1 to N cells competing for a shared resource, with global waste (medium contamination).
 
-### Modelo
-- **Crecimiento logístico** de la población $N$ con tasa dependiente de Monod, frenado por la capacidad de carga $K_{car}$ y mortalidad dependiente del residuo:
+### Model
+- **Logistic growth** of the population $N$ with a Monod-dependent rate, slowed by the carrying capacity $K_{car}$ and waste-dependent mortality:
 
   $$\frac{dN}{dt} = \mu(S)\left(1 - \frac{N}{K_{car}}\right)N - \mu_{death}(W)\,N$$
 
-- Recurso con aporte/reposición (tipo **quimiosostat**): $S' = D(S_{in} - S) - \frac{1}{Y_{E/S}}\mu(S)N$.
-- **Agent-based:** cada célula es un agente con su propio estado (herencia de la fase 1); el medio es una tabla global. Alternativa espacial: rejilla 2D discretizada.
+- Resource with supply/replacement (chemostat-type): $S' = D(S_{in} - S) - \frac{1}{Y_{E/S}}\mu(S)N$.
+- **Agent-based:** each cell is an agent with its own state (inherited from phase 1); the medium is a global table. Spatial alternative: discretized 2D grid.
 
-### Lecturas
+### Readings
 - **Agent-based model**: https://en.wikipedia.org/wiki/Agent-based_model
-- **Capacidad de carga** (notación: $K_{car}$ = capacidad de carga de la población; $K_s$ = constante de Monod; nunca usar $K$ a secas): https://en.wikipedia.org/wiki/Logistic_function
-- **Modelo Lotka-Volterra / quimiosostat (quimiostat):** https://en.wikipedia.org/wiki/Chemostat
-- **CompuCell3D** — framework open-source (C++/Python) para modelos agent-based multicelulares basado en el **Cellular Potts Model**; diseñado para no expertos y con tutoriales incluidos (uno de ellos es literalmente "célula que come y se divide"): [https://compucell3d.org/](https://compucell3d.org/) · [GitHub](https://github.com/CompuCell3D/CompuCell3D)
-- **Cellular Potts Model** (física de tejidos, para la fase 4): [https://en.wikipedia.org/wiki/Cellular_Potts_model](https://en.wikipedia.org/wiki/Cellular_Potts_model) · Glazier & Graner, *Simulation of the differential adhesion driven rearrangement of biological cells*, Phys. Rev. E 47, 2128 (1993): https://journals.aps.org/pre/abstract/10.1103/PhysRevE.47.2128
-- **A novel scalable high performance diffusion solver for multiscale cell simulations** (arXiv:2602.05017) — para entender el estado del arte y por qué NO hay que empezar por aquí: https://arxiv.org/abs/2602.05017
+- **Carrying capacity** (notation: $K_{car}$ = population carrying capacity; $K_s$ = Monod constant; never use bare $K$): https://en.wikipedia.org/wiki/Logistic_function
+- **Lotka-Volterra model / chemostat:** https://en.wikipedia.org/wiki/Chemostat
+- **CompuCell3D** — open-source framework (C++/Python) for multicellular agent-based models built on the **Cellular Potts Model**; designed for non-experts and with tutorials included (one of them is literally "a cell that eats and divides"): [https://compucell3d.org/](https://compucell3d.org/) · [GitHub](https://github.com/CompuCell3D/CompuCell3D)
+- **Cellular Potts Model** (tissue physics, for phase 4): [https://en.wikipedia.org/wiki/Cellular_Potts_model](https://en.wikipedia.org/wiki/Cellular_Potts_model) · Glazier & Graner, *Simulation of the differential adhesion driven rearrangement of biological cells*, Phys. Rev. E 47, 2128 (1993): https://journals.aps.org/pre/abstract/10.1103/PhysRevE.47.2128
+- **A novel scalable high performance diffusion solver for multiscale cell simulations** (arXiv:2602.05017) — to understand the state of the art and why you should NOT start here: https://arxiv.org/abs/2602.05017
 
-### Entregable
-Simulación con fenómenos emergentes: ciclos de auge-caída (auge por recurso, colapso por residuo/agotamiento), competencia, efecto fundador.
+### Deliverable
+Simulation with emerging phenomena: boom-bust cycles (boom due to resource, collapse due to waste/depletion), competition, founder effect.
 
 ---
 
-## Fase 3 — Reproducción y mutación
+## Phase 3 — Reproduction and mutation
 
-**Objetivo:** división real con reparto de recursos y **mutación estocástica de parámetros**.
+**Goal:** true division with resource sharing and **stochastic mutation of parameters**.
 
-### Modelo
-- **División binaria:** al superar $E_{div}$, la célula hija hereda una perturbación de los parámetros $(\theta_i)$ de la madre.
-- **Mutación** con probabilidad $p_m$ por división y por parámetro:
+### Model
+- **Binary division:** upon exceeding $E_{div}$, the daughter cell inherits a perturbation of the mother's parameters $(\theta_i)$.
+- **Mutation** with probability $p_m$ per division and per parameter:
 
   $$\theta_i' = \theta_i + \varepsilon, \qquad \varepsilon \sim \mathcal{N}(0, \sigma^2)$$
 
-- Parámetros mutables típicos: $\mu_{max}$ (eficiencia metabólica), $K_s$ (afinidad por el recurso), umbral de división, tolerancia al residuo, tamaño.
-- **Trade-off evolutivo:** con recurso abundante gana la célula "rápida"; con recurso escaso, la "eficiente". La mutación permite observar adaptación/deriva.
+- Typical mutable parameters: $\mu_{max}$ (metabolic efficiency), $K_s$ (affinity for the resource), division threshold, waste tolerance, size.
+- **Evolutionary trade-off:** with abundant resource, the "fast" cell wins; with scarce resource, the "efficient" one. Mutation makes adaptation/drift observable.
 
-### Lecturas
-- **Mutación / tasa de mutación**: https://en.wikipedia.org/wiki/Mutation
-- **Algoritmos evolutivos (para inspiración en la mecánica):** https://en.wikipedia.org/wiki/Evolutionary_algorithm
-- **Fitness landscape / adaptación:** https://en.wikipedia.org/wiki/Fitness_landscape
-- NetLogo Models Library — decenas de modelos de evolución celular y poblaciones ya implementados y documentados, ideales para comparar: https://ccl.northwestern.edu/netlogo/models/ (buscar "artificial life", "mutation")
+### Readings
+- **Mutation / mutation rate**: https://en.wikipedia.org/wiki/Mutation
+- **Evolutionary algorithms (for inspiration in the mechanics):** https://en.wikipedia.org/wiki/Evolutionary_algorithm
+- **Fitness landscape / adaptation:** https://en.wikipedia.org/wiki/Fitness_landscape
+- NetLogo Models Library — dozens of cell evolution and population models already implemented and documented, ideal for comparison: https://ccl.northwestern.edu/netlogo/models/ (search "artificial life", "mutation")
 
-### Entregable
-Experimento sistemático: variar $p_m$ y $\sigma$, medir supervivencia MEDIA y adaptabilidad de la población. Gráficos tasa de mutación vs. éxito.
+### Deliverable
+Systematic experiment: vary $p_m$ and $\sigma$, measure AVERAGE survival and population adaptability. Plots of mutation rate vs. success.
 
 ---
 
-## Fase 4 — Espacio, tejidos y especialización celular
+## Phase 4 — Space, tissues and cell specialization
 
-**Objetivo:** pasar de población bien mezclado a entorno espacial (rejilla 2D o Potts), y definir "tipos" celulares como conjuntos de parámetros con **trade-offs**.
+**Goal:** go from a well-mixed population to a spatial environment (2D grid or Potts), and define cell "types" as parameter sets with **trade-offs**.
 
-### Modelo
-- **Espacio:** cada célula ocupa celdas de una rejilla; el nutriente y el residuo difunden (difusión tipo ecuación de calor / Fick).
-- **Especialización:** cada tipo celular = un perfil de parámetros:
+### Model
+- **Space:** each cell occupies grid cells; nutrient and waste diffuse (heat-equation / Fick-type diffusion).
+- **Specialization:** each cell type = a parameter profile:
 
-  | Tipo | Perfil simulado |
+  | Type | Simulated profile |
   |---|---|
-  | Genérica (equilibrio) | valores por defecto |
-  | "Muscular" | alta demanda energética, alta tolerancia a residuo (ej. lactato) |
-  | "Neurona" | alta inversión en señalización, nula división |
-  | "Epitelial" | división rápida, alta dependencia de recurso |
+  | Generic (balanced) | default values |
+  | "Muscular" | high energy demand, high waste tolerance (e.g. lactate) |
+  | "Neuron" | high investment in signaling, no division |
+  | "Epithelial" | rapid division, high resource dependence |
 
-- La especialización se implementa como **restricciones al espacio de parámetros mutables** (una célula especializada no puede mutar hacia otro perfil sin coste de viabilidad).
+- Specialization is implemented as **restrictions on the mutable parameter space** (a specialized cell cannot mutate toward another profile without a viability cost).
 
-### Lecturas
-- **Ecuación de difusión:** https://en.wikipedia.org/wiki/Diffusion_equation
-- **Cellular Potts Models** (ver Fase 2) — la vía recomendada si se quiere realismo de tejidos sin escribir la física desde cero.
-- **Histología / tipos celulares** (OpenStax *Anatomy and Physiology*, gratuito, con edición en español): https://openstax.org/details/books/anatomy-and-physiology-2e
-- **Differentiation (diferenciación celular):** https://en.wikipedia.org/wiki/Cellular_differentiation
-- **Proyecto E-Cell** (e-cell.org) — referencia histórica en whole-cell simulation; útil como lista de referencias cruzadas de cómo otros descomponen las funciones celulares en entidades simulables.
-- **PhysiML / CellML — Markup Language estándar para modelos celulares:** https://en.wikipedia.org/wiki/CellML — si en el futuro se quiere interoperar con modelos biológicos publicados (BioModels: https://www.ebi.ac.uk/biomodels/).
+### Readings
+- **Diffusion equation:** https://en.wikipedia.org/wiki/Diffusion_equation
+- **Cellular Potts Models** (see Phase 2) — the recommended route if you want tissue realism without writing the physics from scratch.
+- **Histology / cell types** (OpenStax *Anatomy and Physiology*, free): https://openstax.org/details/books/anatomy-and-physiology-2e
+- **Differentiation (cellular differentiation):** https://en.wikipedia.org/wiki/Cellular_differentiation
+- **E-Cell Project** (e-cell.org) — historical reference in whole-cell simulation; useful as a cross-reference list of how others decompose cell functions into simulatable entities.
+- **PhysiML / CellML — standard markup language for cell models:** https://en.wikipedia.org/wiki/CellML — if in the future you want to interoperate with published biological models (BioModels: https://www.ebi.ac.uk/biomodels/).
 
-### Entregable
-Simulación espacial donde distintos linajes celulares compiten/colonizan el terreno, con diferenciación opcional (una célula genérica puede "especializarse" cambiando su perfil a costa de velocidad de división).
+### Deliverable
+Spatial simulation where different cell lineages compete/colonize the terrain, with optional differentiation (a generic cell can "specialize" by changing its profile at the cost of division speed).
 
 ---
 
-## Decisiones técnicas transversales
+## Cross-cutting technical decisions
 
-| Decisión | Recomendación | Motivo |
+| Decision | Recommendation | Rationale |
 |---|---|---|
-| Lenguaje | **Python** (numpy/matplotlib; scipy para EDOs; opcionalmente Pygame o Plotly/dash para visualización) | Ecosistema científico; CompuCell3D también se scripta en Python |
-| Validación | Tests por invariante (conservación de energía/materia, casos límite) + comparación con soluciones analíticas (Monod, logística) | Detectar errores de modelización, no solo de código |
-| Reproducción | Git desde el día 1 (repositorio inicializado en la raíz del proyecto; el remote en GitHub está pendiente) | El modelo evoluciona por fases; conviene historial |
-| Documentación | Papers y parámetros con fuente citada en el propio código | El proyecto es semi-experimental: separar "hecho biológico" de "supuesto de diseño" |
+| Language | **Python** (numpy/matplotlib; scipy for ODEs; optionally Pygame or Plotly/dash for visualization) | Scientific ecosystem; CompuCell3D is also scripted in Python |
+| Validation | Tests per invariant (conservation of energy/matter, edge cases) + comparison against analytical solutions (Monod, logistic) | Detect modeling errors, not just code errors |
+| Reproducibility | Git from day 1 (repository initialized at the project root; the GitHub remote is pending) | The model evolves phase by phase; history is useful |
+| Documentation | Papers and parameters with cited source in the code itself | The project is semi-experimental: separate "biological fact" from "design assumption" |
 
-## Criterios de avance entre fases
+## Phase advance criteria
 
-- **0 → 1:** especificación de célula genérica revisada y acordada.
-- **1 → 2:** las 3 validaciones de la fase 1 pasan sin ajustes ad-hoc.
-- **2 → 3:** la población muestra dinámica estable o ciclos explicables con el modelo.
-- **3 → 4:** la mutación produce adaptación medible (mejora de fitness en al menos un régimen de recurso).
-- **4 (final):** tipos celulares especializados con comportamientos visiblemente distintos y estables.
+- **0 → 1:** generic cell specification reviewed and agreed upon.
+- **1 → 2:** all 3 phase 1 validations pass without ad-hoc tweaks.
+- **2 → 3:** the population shows stable dynamics or cycles explainable by the model.
+- **3 → 4:** mutation produces measurable adaptation (fitness improvement in at least one resource regime).
+- **4 (final):** specialized cell types with visibly distinct and stable behaviors.

@@ -13,7 +13,7 @@ out/
 data/raw/
 *.egg-info/
 
-# Documentacion generada por scripts/exportarTeoria.py
+# Documentacion generada por scripts/export_theory.py
 export/
 
 # SO / editores

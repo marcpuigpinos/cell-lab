@@ -9,7 +9,7 @@ Documentación teórica del proyecto, organizada en dos bloques:
 | **Biología** | [biologia/](biologia/) | Qué es y qué hace una célula genérica. Solo la ecuación puntual que hace falta; las ecuaciones completas van en el otro bloque. |
 | **Modelización** | [modelizacion/](modelizacion/) | Cómo traducir esa biología a ecuaciones y simulación. |
 
-Los diagramas que ilustran los documentos están en [imagenes/](imagenes/) (PNG generados por [scripts/generar_diagramas.py](../scripts/generar_diagramas.py); están versionados a propósito, no son artefactos).
+Los diagramas que ilustran los documentos están en [imagenes/](imagenes/) (PNG generados por [scripts/generate_diagrams.py](../scripts/generate_diagrams.py) (antes `generar_diagramas.py`); están versionados a propósito, no son artefactos).
 
 ## Orden de lectura (bloque biológico)
 
